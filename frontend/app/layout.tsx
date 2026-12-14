@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   },
   other: {
     "trustpilot-one-time-domain-verification-id": "3fe46a1d-8988-427f-b8b8-d61535403d2b",
+    "google-adsense-account": "ca-pub-8627957484050006",
   },
 };
 

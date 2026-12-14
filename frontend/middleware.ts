@@ -5,9 +5,16 @@ export async function middleware(request: NextRequest) {
   return await updateSession(request)
 }
 
-// ponytail: skip auth middleware on static public pages — saves TTFB on every navigation
+// ponytail: only run auth session middleware on protected/auth routes — keeps /, /ads.txt, /blog/*, and legal pages crawler-clean
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|blog|about|contact|legal|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/history/:path*',
+    '/actions/:path*',
+    '/decisions/:path*',
+    '/meeting/:path*',
+    '/new-meeting/:path*',
+    '/login',
+    '/auth/:path*',
+    '/admin/:path*',
   ],
 }

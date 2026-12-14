@@ -86,7 +86,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     ul: (props: React.ComponentPropsWithoutRef<'ul'>) => <ul className="list-disc pl-6 space-y-3 text-muted mb-8 max-w-[85ch]" {...props} />,
     ol: (props: React.ComponentPropsWithoutRef<'ol'>) => <ol className="list-decimal pl-6 space-y-3 text-muted mb-8 max-w-[85ch]" {...props} />,
     li: (props: React.ComponentPropsWithoutRef<'li'>) => <li className="text-muted" {...props} />,
-    a: (props: React.ComponentPropsWithoutRef<'a'>) => <a className="text-accent-blue hover:underline" {...props} />,
+    a: ({ href, children, ...props }: React.ComponentPropsWithoutRef<'a'>) => {
+      if (href && href.startsWith('/') && !href.startsWith('//')) {
+        return (
+          <Link href={href} className="text-accent-blue hover:underline" {...props}>
+            {children}
+          </Link>
+        );
+      }
+      return (
+        <a href={href} className="text-accent-blue hover:underline" {...props}>
+          {children}
+        </a>
+      );
+    },
     strong: (props: React.ComponentPropsWithoutRef<'strong'>) => <strong className="text-foreground font-semibold" {...props} />,
     blockquote: (props: React.ComponentPropsWithoutRef<'blockquote'>) => <blockquote className="border-l-4 border-accent-purple pl-4 italic text-muted my-6 max-w-[85ch]" {...props} />,
     table: (props: React.ComponentPropsWithoutRef<'table'>) => (
@@ -224,12 +237,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           {/* Metadata Line */}
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted mb-8">
-            <span className="font-medium text-foreground">{article.metadata.author}</span>
+            <span>By <Link href="/authors/abhishek" rel="author" className="font-medium text-foreground hover:text-accent-blue transition-colors underline underline-offset-4">{article.metadata.author}</Link></span>
+            <span>•</span>
+            <Link href="/about" className="hover:text-foreground transition-colors">About MeetMind AI</Link>
             <span>•</span>
             {updatedDate && updatedDate !== publishedDate ? (
-              <span>Published {publishedDate} • Updated {updatedDate}</span>
+              <span>Published <time dateTime={article.metadata.publishedAt}>{publishedDate}</time> • Updated <time dateTime={article.metadata.updatedAt}>{updatedDate}</time></span>
             ) : (
-              <span>{publishedDate}</span>
+              <time dateTime={article.metadata.publishedAt}>{publishedDate}</time>
             )}
             <span>•</span>
             <span>{article.metadata.readingTime}</span>

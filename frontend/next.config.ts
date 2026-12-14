@@ -195,11 +195,34 @@ const nextConfig: NextConfig = {
         destination: '/legal/acceptable-use',
         permanent: true,
       },
+      {
+        source: '/founder',
+        destination: '/authors/abhishek',
+        permanent: true,
+      },
+      {
+        source: '/api-reference',
+        destination: '/api-docs',
+        permanent: true,
+      },
     ];
   },
 
   async headers() {
     return [
+      {
+        source: '/ads.txt',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/plain; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600',
+          },
+        ],
+      },
       {
         source: '/(.*)',
         headers: [

@@ -24,13 +24,27 @@ export default function AuthorBio() {
           <p className="text-sm text-muted leading-relaxed max-w-xl">
             I created MeetMind AI to eliminate manual note-taking and ensure teams never lose critical decisions or action items after a call. All technical content is verified against our current codebase.
           </p>
-          <Link 
-            href="/authors/abhishek" 
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-purple hover:text-accent-blue transition-colors pt-1"
-          >
-            <span>Read Founder Profile</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-1">
+            <Link 
+              href="/authors/abhishek" 
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-purple hover:text-accent-blue transition-colors"
+            >
+              <span>Read Founder Profile</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link 
+              href="/about" 
+              className="text-xs font-medium text-muted hover:text-foreground transition-colors"
+            >
+              About MeetMind AI
+            </Link>
+            <Link 
+              href="/editorial-policy" 
+              className="text-xs font-medium text-muted hover:text-foreground transition-colors"
+            >
+              Editorial Policy
+            </Link>
+          </div>
         </div>
       </div>
     </div>

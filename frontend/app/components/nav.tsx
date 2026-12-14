@@ -87,8 +87,8 @@ export function Navigation() {
       <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
-              <Image src="/logo.jpg" alt="MeetingMind AI" width={32} height={32} className="h-8 w-auto object-contain p-1 rounded-xl" />
+            <Link href="/" className="flex items-center hover:opacity-90 transition-opacity" aria-label="MeetMind AI Home">
+              <Image src="/logo.jpg" alt="MeetMind AI" width={32} height={32} className="h-8 w-auto object-contain p-1 rounded-xl" />
             </Link>
             
             <div className="hidden md:flex items-center gap-1">

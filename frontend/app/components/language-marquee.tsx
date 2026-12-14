@@ -9,8 +9,6 @@ const LANGUAGES = [
   "Punjabi", "Urdu", "Arabic", "Russian", "Turkish", "Polish"
 ];
 
-const MARQUEE_ITEMS = [...LANGUAGES, ...LANGUAGES];
-
 const LanguageMarquee = React.memo(function LanguageMarquee() {
   return (
     <section className="w-full my-16 max-w-4xl mx-auto px-4 sm:px-6">
@@ -35,18 +33,32 @@ const LanguageMarquee = React.memo(function LanguageMarquee() {
 
           <div className="flex overflow-hidden">
             <div
-              className="flex gap-3 whitespace-nowrap"
+              className="flex whitespace-nowrap"
               style={{ animation: "marquee 35s linear infinite" }}
             >
-              {MARQUEE_ITEMS.map((lang, idx) => (
-                <div
-                  key={idx}
-                  className="px-4 py-2 rounded-full bg-surface/80 border border-card-border flex items-center justify-center text-xs font-medium text-foreground/80 hover:text-foreground hover:border-accent-purple/40 transition-colors shadow-xs"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent-purple/60 mr-2 shrink-0" />
-                  {lang}
-                </div>
-              ))}
+              <ul className="flex gap-3 pr-3 list-none m-0 p-0 shrink-0">
+                {LANGUAGES.map((lang) => (
+                  <li
+                    key={lang}
+                    className="px-4 py-2 rounded-full bg-surface/80 border border-card-border flex items-center justify-center text-xs font-medium text-foreground/80 hover:text-foreground hover:border-accent-purple/40 transition-colors shadow-xs"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-purple/60 mr-2 shrink-0" aria-hidden="true" />
+                    {lang}
+                  </li>
+                ))}
+              </ul>
+              {/* Duplicated list hidden from crawlers and assistive technologies */}
+              <ul className="flex gap-3 pr-3 list-none m-0 p-0 shrink-0" aria-hidden="true">
+                {LANGUAGES.map((lang) => (
+                  <li
+                    key={`dup-${lang}`}
+                    className="px-4 py-2 rounded-full bg-surface/80 border border-card-border flex items-center justify-center text-xs font-medium text-foreground/80 hover:text-foreground hover:border-accent-purple/40 transition-colors shadow-xs"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-purple/60 mr-2 shrink-0" />
+                    {lang}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

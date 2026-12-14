@@ -49,9 +49,9 @@ function LoginContent() {
       <div className="relative z-10 w-full max-w-md">
         <div className="glass-card p-8 md:p-10">
           <div className="text-center mb-8 flex flex-col items-center">
-            <Image src="/logo.jpg" alt="MeetingMind AI Logo" width={48} height={48} className="h-12 w-auto object-contain rounded-md mb-4" />
+            <Image src="/logo.jpg" alt="MeetMind AI Logo" width={48} height={48} className="h-12 w-auto object-contain rounded-md mb-4" />
             <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">Welcome Back</h1>
-            <p className="text-sm text-muted">Sign in to your MeetingMind AI workspace</p>
+            <p className="text-sm text-muted">Sign in to your MeetMind AI workspace</p>
           </div>
 
           {error && (
