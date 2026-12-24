@@ -3,19 +3,19 @@ import React from "react";
 const BENTO_ITEMS = [
   {
     title: "Speech To Text",
-    desc: "Lightning fast transcription powered by Whisper models.",
+    desc: "Search a transcript and check a passage by timestamp.",
     icon: "🎙️",
     className: "col-span-1",
   },
   {
     title: "AI Summary",
-    desc: "Executive overviews and structured notes in seconds.",
+    desc: "Review a short draft of the discussion and next steps.",
     icon: "📝",
     className: "col-span-1",
   },
   {
     title: "Action Items",
-    desc: "Automatically extract followup tasks and owners.",
+    desc: "Check suggested tasks and confirm who owns them.",
     icon: "✅",
     className: "col-span-1",
   },
@@ -27,7 +27,7 @@ const BENTO_ITEMS = [
   },
   {
     title: "AI Meeting Assistant",
-    desc: "Ask contextual questions and receive grounded citations directly from your transcripts.",
+    desc: "Ask about a deadline or decision, then check the answer against the transcript.",
     icon: "🧠",
     className: "col-span-1 sm:col-span-2",
     isAiAssistant: true,
@@ -78,11 +78,11 @@ const BentoFeatures = React.memo(function BentoFeatures() {
                     </div>
                     <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface/80 border border-card-border text-xs text-foreground/80 shadow-xs">
                       <span className="text-accent-blue">⚡</span>
-                      <span>Sub-second semantic lookup</span>
+                      <span>Follow-up questions</span>
                     </div>
                     <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface/80 border border-card-border text-xs text-foreground/80 shadow-xs">
                       <span className="text-emerald-400">🔒</span>
-                      <span>Zero model training retention</span>
+                      <span>Sign-in required for saved meetings</span>
                     </div>
                   </div>
                 </div>

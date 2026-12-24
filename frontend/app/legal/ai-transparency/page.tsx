@@ -17,7 +17,7 @@ export default function AITransparencyPage() {
           AI Transparency
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: 04 July 2026 &middot; Last Updated: 04 July 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
         </p>
       </header>
 
@@ -37,20 +37,17 @@ export default function AITransparencyPage() {
           </h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              <strong>Whisper-large-v3-turbo (via Groq):</strong> a high-speed,
-              open-weights speech-to-text model used for standard fast audio
-              transcription with precise timestamping.
+              <strong>Whisper Large v3 Turbo via Groq</strong> is the first choice for Fast transcription.
             </li>
             <li>
-              <strong>Deepgram Nova-3:</strong> an advanced speech recognition model
-              used in Meeting Mode for multi-speaker identification and diarization.
+              <strong>Deepgram Nova-3</strong> is the first choice for speaker detection.
+              Numbered labels help distinguish voices without identifying the people. If
+              transcription fails, either mode may try the other provider.
             </li>
             <li>
-              <strong>Llama 3.3 70B (via Groq / NVIDIA NIM):</strong> an advanced
-              open-weights large language model used for generating executive meeting
-              summaries, extracting key decisions and action items, and powering the
-              interactive meeting chat assistant. Transcript text (not audio) is passed
-              to generate structured responses.
+              <strong>Text analysis</strong> uses Groq or NVIDIA NIM according to the
+              server configuration. The service can try another model if a request fails.
+              It uses text for summaries, task extraction, translation and chat.
             </li>
           </ul>
         </section>
@@ -68,21 +65,21 @@ export default function AITransparencyPage() {
               <span>You upload an audio or video file</span>
             </div>
             <div className="pl-4 border-l border-card-border ml-[3px] py-1">
-              <span className="text-muted text-xs">audio compressed & preprocessed to 16kHz mono</span>
+              <span className="text-muted text-xs">The server uses the original file or tries converting it to a mono MP3.</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="inline-block w-2 h-2 rounded-full bg-accent-purple shrink-0" />
               <span>Speech recognition engine transcribes audio into timestamped text</span>
             </div>
             <div className="pl-4 border-l border-card-border ml-[3px] py-1">
-              <span className="text-muted text-xs">transcript text sent to Llama 3.3 70B inference engine</span>
+              <span className="text-muted text-xs">The server sends transcript text to the configured language model.</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="inline-block w-2 h-2 rounded-full bg-accent-purple shrink-0" />
-              <span>Llama 3.3 extracts executive summary, decisions, and action items</span>
+              <span>The model drafts a summary, decisions and action items</span>
             </div>
             <div className="pl-4 border-l border-card-border ml-[3px] py-1">
-              <span className="text-muted text-xs">structured results encrypted in your Supabase account</span>
+              <span className="text-muted text-xs">MeetMind saves the transcript and results in Supabase.</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="inline-block w-2 h-2 rounded-full bg-accent-purple shrink-0" />
@@ -118,10 +115,9 @@ export default function AITransparencyPage() {
             4. Human Verification
           </h2>
           <p>
-            We strongly recommend that you review and verify all AI-generated
-            outputs before using them for any decision-making, reporting, or
-            professional purpose. MeetMind AI does not include human review or
-            moderation of outputs. All results are generated entirely by AI.
+            Review the draft against the recording before acting on it. Check names,
+            dates, figures and task owners. Some chat answers repeat the saved notes, so
+            asking the same question again may repeat an earlier error.
           </p>
         </section>
 
@@ -130,9 +126,9 @@ export default function AITransparencyPage() {
             5. Data and Model Training
           </h2>
           <p>
-            Your audio, transcripts, summaries, and chat messages are not used
-            to train or fine-tune any AI model. Your data is used solely to
-            provide the service to you.
+            MeetMind AI does not train models on your meetings. We send media and text to
+            outside providers for processing. Their handling of requests and logs depends
+            on their service terms and account settings.
           </p>
         </section>
 
@@ -171,10 +167,9 @@ export default function AITransparencyPage() {
             8. Responsible AI
           </h2>
           <p>
-            We are committed to using AI responsibly. We select models and
-            providers that align with responsible AI practices, and we
-            continuously evaluate the quality and safety of AI outputs in our
-            service.
+            Get permission before recording or sharing a meeting. For sensitive
+            discussions, check whether your organization allows outside transcription and
+            text processing before uploading a file.
           </p>
         </section>
       </div>

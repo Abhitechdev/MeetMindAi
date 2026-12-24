@@ -22,7 +22,8 @@ export default function AuthorBio() {
           </div>
           <h3 className="text-xl font-bold text-foreground tracking-tight">Written by Abhishek</h3>
           <p className="text-sm text-muted leading-relaxed max-w-xl">
-            I created MeetMind AI to eliminate manual note-taking and ensure teams never lose critical decisions or action items after a call. All technical content is verified against our current codebase.
+            Abhishek develops MeetMind AI and publishes guides on transcription, meeting
+            notes and the software behind them.
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-1">
             <Link 

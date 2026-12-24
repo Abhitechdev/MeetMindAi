@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from "../../../lib/mdx";
-import AdUnit from "../../components/ad-unit";
+import Script from "next/script";
 import GradientBackground from "../../components/gradient-background";
 import AuthorBio from "../../../components/AuthorBio";
 
@@ -200,6 +200,13 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <main className="relative min-h-screen pb-12">
       <GradientBackground />
+      {process.env.NEXT_PUBLIC_ADSENSE_APPROVED === "true" && (
+        <Script
+          id="adsbygoogle-init"
+          crossOrigin="anonymous"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8627957484050006"
+        />
+      )}
       
       {/* Skip to Content */}
       <a href="#article-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent-blue text-white p-2 rounded z-50">
@@ -250,8 +257,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             <span>{article.metadata.readingTime}</span>
           </div>
           
-          <AdUnit className="mb-12" slotId="TOP_ARTICLE_SLOT" />
-
           {/* Hero Image */}
           {article.metadata.coverImage && (
             <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-lg mb-12">
@@ -322,8 +327,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">Ready to eliminate manual meeting notes?</h3>
-              <p className="text-lg text-muted mb-8 max-w-xl mx-auto">Secure your meeting data while generating accurate AI summaries in minutes.</p>
+              <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">Try MeetMind with a recording</h3>
+              <p className="text-lg text-muted mb-8 max-w-xl mx-auto">Upload a file you have permission to share. Review the transcript and draft notes before sending them to your team.</p>
               
               <ul className="text-muted mb-8 space-y-3 text-left inline-block mx-auto">
                 <li className="flex items-center gap-3">
@@ -356,7 +361,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               </div>
             </div>
 
-            <AdUnit className="mt-16" slotId="BOTTOM_ARTICLE_SLOT" />
           </div>
 
           {/* Right Column (Sticky TOC) */}

@@ -31,12 +31,11 @@ export default async function BlogIndex() {
             MeetMind AI <span className="gradient-text">Insights</span>
           </h1>
           <p className="text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Discover actionable advice, deep technical dives, and engineering
-            guides on speech-to-text transcription, Whisper pipelines, LLM
-            summarization, and meeting productivity.
+            Learn how to prepare a recording, check a transcript and turn meeting notes
+            into tasks your team can use.
           </p>
           <p className="text-sm text-muted max-w-2xl mx-auto mt-4">
-            Written and technically verified against our active codebase by{" "}
+            Published by{" "}
             <Link
               href="/authors/abhishek"
               className="text-foreground underline underline-offset-4 hover:text-accent-blue transition-colors"

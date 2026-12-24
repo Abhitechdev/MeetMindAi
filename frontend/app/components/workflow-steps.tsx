@@ -9,8 +9,8 @@ const STEPS = [
   },
   {
     step: "02",
-    title: "Whisper & AI Processing",
-    desc: "Whisper models transcribe spoken words with precise timestamps. Advanced language models extract summaries, action items, and decisions.",
+    title: "Transcription and notes",
+    desc: "Choose fast transcription or speaker detection. Review the draft summary, decisions and action items.",
     icon: "⚙️",
   },
   {

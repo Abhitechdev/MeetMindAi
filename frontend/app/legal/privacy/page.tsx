@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   },
   title: "Privacy Policy",
   description:
-    "Learn how MeetMind AI collects, stores, and protects your audio uploads, Whisper transcripts, Razorpay billing data, and advertising cookie preferences.",
+    "See how MeetMind AI handles recordings, transcripts, account and payment details, reviews and advertising cookies.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -18,19 +18,16 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: 04 July 2026 &middot; Last Updated: 14 December 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
         </p>
       </header>
 
       <div className="space-y-10 text-[15px] leading-relaxed text-foreground/85">
         <section>
           <p>
-            MeetMind AI (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is
-            committed to protecting your privacy. This Privacy Policy explains
-            what information we collect, how we process uploaded media and
-            transcriptions, how we handle Razorpay billing records, how Google
-            AdSense uses advertising cookies on our public pages, and your
-            rights regarding your information.
+            This policy explains what MeetMind AI collects when you use the site, which
+            services receive your information and how to request access, corrections or
+            deletion.
           </p>
         </section>
 
@@ -54,24 +51,29 @@ export default function PrivacyPolicyPage() {
               upload for transcription and analysis.
             </li>
             <li>
-              <strong>Meeting data:</strong> Whisper and Deepgram transcripts,
-              executive summaries, action items, decisions, and AI chat messages
-              generated from your recordings.
+              <strong>Meeting data:</strong> transcripts, timed segments, summaries,
+              action items, decisions, commitments and related information extracted from
+              the recording.
             </li>
             <li>
               <strong>User prompts:</strong> questions and messages you send to
               the single-meeting or cross-meeting AI chat feature.
             </li>
             <li>
-              <strong>Billing and subscription records:</strong> plan tier,
-              meeting usage counts, and Razorpay transaction identifiers
-              (order ID, payment ID, and cryptographic verification signature)
-              when you upgrade to Pro.
+              <strong>Billing records:</strong> plan, usage, transaction amount,
+              status, order and payment identifiers. We also receive a signature
+              to verify the payment.
             </li>
             <li>
-              <strong>Analytics and advertising data:</strong> page views,
-              session data, device information, and cookie identifiers collected
-              by Google Analytics and Google AdSense on public pages.
+              <strong>Reviews and support:</strong> your review name, optional role,
+              rating, title and comments can appear publicly after approval. We
+              store the email and follow-up choice separately. The contact form
+              sends your name, email, subject and message through Web3Forms.
+            </li>
+            <li>
+              <strong>Analytics and advertising:</strong> page views, referral
+              information, device details and cookie identifiers. Advertising cookies may
+              be used on published blog articles when ads are enabled.
             </li>
           </ul>
         </section>
@@ -86,7 +88,7 @@ export default function PrivacyPolicyPage() {
             <li>Provide the AI chat assistant for follow-up questions grounded in your transcripts.</li>
             <li>Manage your account, enforce plan quotas, and authenticate sessions.</li>
             <li>Process one-time Pro plan upgrades, verify payment signatures, and provide billing support via Razorpay.</li>
-            <li>Maintain site security, monitor performance, and support free educational content via Google AdSense on public pages.</li>
+            <li>Monitor performance, respond to messages, moderate reviews and support the blog with advertising when enabled.</li>
           </ul>
         </section>
 
@@ -104,14 +106,14 @@ export default function PrivacyPolicyPage() {
               and Row-Level Security (RLS) access control.
             </li>
             <li>
-              <strong>Groq &amp; Deepgram APIs:</strong> speech-to-text
-              transcription using Whisper-large-v3-turbo (Fast Mode) and
-              Deepgram Nova-3 (Speaker Detection Mode).
+              <strong>Groq and Deepgram:</strong> Fast mode tries Groq Whisper first.
+              Speaker detection tries Deepgram Nova-3 first. If the request fails, the
+              other service may receive the file too.
             </li>
             <li>
-              <strong>Groq &amp; NVIDIA NIM APIs:</strong> transcript text (not
-              raw audio) is sent to these APIs running Llama 3.3 70B models for
-              summarization, extraction, translation, and chat. See our{" "}
+              <strong>Groq or NVIDIA NIM:</strong> depending on configuration,
+              we send text such as transcripts, questions and meeting notes for
+              summaries, translation and chat. See our{" "}
               <Link
                 href="/legal/ai-transparency"
                 className="underline underline-offset-2 hover:text-foreground transition-colors"
@@ -121,24 +123,21 @@ export default function PrivacyPolicyPage() {
               page for details.
             </li>
             <li>
-              <strong>Razorpay Billing Data:</strong> subscription upgrades
-              (such as the ₹299 one-time Pro plan) are processed securely by
-              Razorpay. Razorpay collects your chosen payment method details
-              (UPI, card, or netbanking) directly within its PCI-DSS compliant
-              checkout interface. MeetMind AI never receives or stores raw
-              credit/debit card numbers, CVV codes, or banking credentials—we
-              only store the Razorpay order ID, payment ID, signature
-              verification status, and your updated plan entitlement.
+              <strong>Razorpay:</strong> checkout collects your payment details. MeetMind
+              verifies the signature and order status before upgrading the plan. Our
+              transaction records include your account ID, order ID, payment ID, provider,
+              amount, plan, status and date.
             </li>
             <li>
-              <strong>Google Analytics:</strong> anonymized usage analytics to
-              understand how visitors navigate our public website and blog.
+              <strong>Analytics:</strong> Google Analytics and Vercel Analytics measure
+              site usage. Vercel Speed Insights measures page performance. These tools are
+              included in the shared site layout, including workspace pages.
             </li>
             <li>
-              <strong>Google AdSense &amp; Advertising Cookies:</strong> We use
-              Google AdSense to serve advertisements on our public marketing
-              and blog pages (ads are never loaded inside authenticated
-              workspace pages).
+              <strong>Google AdSense and advertising cookies:</strong> When advertising is
+              enabled, published blog articles may include ads. The site uses a publisher
+              ID for verification. Login, review and workspace pages do not request the
+              AdSense script.
               <div className="mt-2 pl-4 border-l-2 border-white/10 space-y-2 text-sm text-foreground/80">
                 <p>
                   Third-party vendors, including Google, use cookies to serve
@@ -188,33 +187,30 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-4">
-            4. Uploaded Audio/Video &amp; Whisper Transcription Handling
+            4. What happens to your recording
           </h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              <strong>Ephemeral Media Processing:</strong> Uploaded audio and
-              video files are stored only temporarily on our processing server
-              while FFmpeg normalizes audio to 16kHz mono and streams chunks
-              over encrypted TLS connections to Groq (Whisper) or Deepgram.
+              <strong>Temporary files:</strong> The server saves the upload to temporary
+              disk. Some supported files under 24 MiB go directly to the transcription
+              provider. Other files go through an attempted conversion to mono MP3. The
+              original may be sent if conversion fails. An original video file can include
+              a screen share.
             </li>
             <li>
-              <strong>Immediate Media Cleanup:</strong> MeetMind AI
-              automatically deletes the temporary uploaded audio or video file
-              from server disk immediately after transcription finishes (or if
-              processing fails). We do not maintain a permanent archive of your
-              raw audio or video recordings.
+              <strong>Cleanup:</strong> The server attempts to remove converted audio
+              after transcription and the original upload when request processing ends,
+              including on errors. The meeting record contains text and related data
+              rather than a copy of the recording.
             </li>
             <li>
-              <strong>Whisper &amp; LLM Subprocessors:</strong> Transcript text
-              is sent to Groq or NVIDIA NIM APIs (Llama 3.3 70B) for
-              summarization and chat responses. Data handling by third-party
-              inference providers is governed by their respective commercial API
-              terms and privacy policies.
+              <strong>Service providers:</strong> Deleting a local working file does not
+              delete any provider logs. Provider terms and account settings govern how
+              they handle requests.
             </li>
             <li>
-              <strong>No Model Training:</strong> Your uploaded recordings,
-              Whisper transcripts, summaries, and chat messages are never used
-              by MeetMind AI to train or fine-tune any AI models.
+              <strong>Model training:</strong> MeetMind AI does not use your recordings,
+              meeting notes or questions to train its own models.
             </li>
           </ul>
         </section>
@@ -224,13 +220,10 @@ export default function PrivacyPolicyPage() {
             5. Data Storage and Retention
           </h2>
           <p className="mb-3">
-            <strong>Whisper Transcriptions &amp; Meeting Notes:</strong> The
-            generated transcript, executive summary, action items, decisions,
-            and chat history are stored in your Supabase PostgreSQL account for
-            as long as your account remains active so you can search, query, and
-            export them. You can delete individual meetings or clear your entire
-            meeting history at any time directly inside the application, which
-            immediately removes those records from our database.
+            <strong>Saved meetings:</strong> Supabase stores meeting records, including
+            transcripts, segments, summaries, decisions and tasks. You can delete a
+            meeting from History. Chat can send recent messages along with your question
+            for context. Copies you download or share remain outside the app.
           </p>
           <p className="mb-3">
             <strong>Razorpay Billing Records:</strong> Transaction metadata
@@ -253,11 +246,9 @@ export default function PrivacyPolicyPage() {
             6. Security
           </h2>
           <p>
-            We use industry-standard security measures including encrypted
-            connections (HTTPS/TLS), AES-256 encryption at rest, secure
-            authentication via Supabase, and PostgreSQL Row-Level Security
-            (RLS) policies to ensure that users can only access their own
-            meeting data. See our{" "}
+            We use Supabase Auth to check sessions. Meeting requests use
+            the signed-in user’s access token and rely on database access
+            policies. See our{" "}
             <Link
               href="/security"
               className="underline underline-offset-2 hover:text-foreground transition-colors"

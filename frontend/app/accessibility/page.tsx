@@ -31,16 +31,11 @@ export default function AccessibilityStatementPage() {
             Accessibility Statement
           </h1>
           <p className="text-sm text-muted mb-6">
-            Effective Date: 04 July 2026 &middot; Last Updated: 14 December 2026
+            Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
           </p>
           <p className="text-lg text-muted mb-8 leading-relaxed">
-            MeetMind AI is committed to ensuring digital accessibility for
-            people of all abilities. Beyond meeting web interface standards, our
-            core product helps make spoken meetings accessible by turning audio
-            and video discussions into structured, searchable text transcripts
-            and clear summaries. We actively work toward{" "}
-            <strong>WCAG 2.1 Level AA</strong> conformance across all public and
-            workspace routes.
+            Our goal is to meet <strong>WCAG 2.1 Level AA</strong>. Here are some ways to
+            navigate the site and review a recording as text.
           </p>
 
           <div className="space-y-8 text-muted leading-relaxed">
@@ -50,53 +45,31 @@ export default function AccessibilityStatementPage() {
               </h2>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong>Keyboard Navigation:</strong> All primary interactive
-                  controls—including navigation links, mobile menu drawers,
-                  file upload drop-zones, transcript search inputs, action-item
-                  toggles, and theme switches—are reachable via standard{" "}
-                  <code className="text-foreground">Tab</code>,{" "}
-                  <code className="text-foreground">Enter</code>, and{" "}
-                  <code className="text-foreground">Space</code> keyboard
-                  interactions.
+                  <strong>Keyboard navigation:</strong> Use Tab to move between controls.
+                  With the upload area focused, press Enter or Space to choose a file.
                 </li>
                 <li>
-                  <strong>Visible Focus Indicators:</strong> High-contrast focus
-                  rings (<code className="text-foreground">focus-visible:outline</code>)
-                  are applied across buttons, links, and form fields so keyboard
-                  navigation remains clearly visible in both dark and light
-                  modes.
+                  <strong>Focus indicators:</strong> Look for a visible outline when you
+                  move between navigation links and buttons with the keyboard.
                 </li>
                 <li>
-                  <strong>Semantic HTML &amp; Landmarks:</strong> Pages are
-                  built with semantic HTML5 landmarks (
-                  <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>,{" "}
-                  <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>,{" "}
-                  <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>)
-                  and a logical heading hierarchy (<code>&lt;h1&gt;</code>{" "}
-                  through <code>&lt;h3&gt;</code>) to support screen readers.
+                  <strong>Headings and landmarks:</strong> Screen reader users can
+                  navigate article headings or jump to the navigation and footer
+                  landmarks.
                 </li>
                 <li>
-                  <strong>Skip-to-Content &amp; ARIA Separation:</strong>{" "}
-                  Long-form blog pages include skip links to main article text,
-                  and decorative or duplicated visual elements (such as the
-                  second track of the homepage language marquee and decorative
-                  SVG icons) are marked with{" "}
-                  <code className="text-foreground">aria-hidden=&quot;true&quot;</code>{" "}
-                  to prevent redundant screen-reader announcements.
+                  <strong>Skip links:</strong> Blog articles include a shortcut to the
+                  article text. The repeated copy of the homepage language list is hidden
+                  from screen readers.
                 </li>
                 <li>
-                  <strong>Reduced Motion Support:</strong> CSS keyframe
-                  animations respect system{" "}
-                  <code className="text-foreground">prefers-reduced-motion</code>{" "}
-                  preferences so users sensitive to motion are not subjected to
-                  continuous animations.
+                  <strong>Motion:</strong> The site includes styles for the reduced motion
+                  preference. If an animation still interferes with reading, let us know
+                  which page you were using.
                 </li>
                 <li>
-                  <strong>Readable Typography &amp; Theme Contrast:</strong>{" "}
-                  Body copy, metadata labels, and card containers maintain clear
-                  foreground/background contrast across both light and dark
-                  themes, with responsive scaling across mobile and desktop
-                  viewports.
+                  <strong>Theme:</strong> Use the theme control in the navigation to
+                  switch between light and dark backgrounds.
                 </li>
               </ul>
             </section>
@@ -106,27 +79,21 @@ export default function AccessibilityStatementPage() {
                 2. Transcript &amp; Audio Accessibility Benefits
               </h2>
               <p>
-                MeetMind AI&apos;s speech-to-text transcription and speaker
-                diarization outputs serve as an accessibility aid for deaf and
-                hard-of-hearing teammates, non-native speakers, and users who
-                process information better in structured text. Generated
-                transcripts include timestamps, searchable text, and one-click
-                plain-text or Markdown downloads compatible with screen readers
-                and braille displays.
+                After processing, you can search the transcript and show or hide
+                timestamps. Markdown and plain-text downloads include the transcript.
+                Check important passages against the original recording. MeetMind does not
+                provide live captions during a call.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-2xl font-bold text-foreground">
-                3. Known Limitations &amp; Ongoing Audits
+                3. Known limitations
               </h2>
               <p>
-                While we aim for full WCAG 2.1 Level AA compliance, certain
-                dynamic third-party components (such as embedded payment modals
-                from Razorpay or live waveform visualizations) may exhibit minor
-                ARIA or focus-trap quirks depending on browser and assistive
-                technology combinations. We audit new UI components during every
-                release cycle to resolve reported barriers promptly.
+                Keyboard and screen reader behavior may vary in the Razorpay checkout
+                window. If you have trouble reaching a control, tell us which browser and
+                assistive technology you use. Please leave out payment details.
               </p>
             </section>
 

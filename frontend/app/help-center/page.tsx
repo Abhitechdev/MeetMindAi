@@ -28,18 +28,18 @@ const troubleshootingRows = [
   },
   {
     symptom: "Transcript misses speaker switches",
-    cause: "Processed using Fast Mode instead of Speaker Detection Mode.",
-    fix: "Select Speaker Detection Mode (powered by Deepgram Nova-3) before uploading multi-participant calls.",
+    cause: "The initial result may omit labels, or the provider may not have returned them.",
+    fix: "Reopen the meeting in History with timestamps visible. For a new recording choose speaker detection before processing.",
   },
   {
     symptom: "Summary missing or incomplete on very short clips",
-    cause: "Recording contains under 15 seconds of speech or mostly silence.",
-    fix: "Verify the file has clear spoken dialogue; recordings with only background music or silence cannot yield decisions.",
+    cause: "The clip may have too little audible discussion or the summary request may have failed.",
+    fix: "Check the saved transcript and listen to the original before trying again.",
   },
   {
     symptom: "Free plan limit reached notification",
     cause: "Account has used all 3 complimentary meeting credits.",
-    fix: "Upgrade once via Razorpay on the Pricing page for 100 meetings, or delete older test items if reviewing workspace storage.",
+    fix: "Check your saved meetings in History. A one-time Pro upgrade raises the limit to 100, including existing meetings.",
   },
 ];
 
@@ -91,8 +91,8 @@ export default function HelpCenterPage() {
               Upload recordings in{" "}
               <strong>MP3, WAV, M4A, MP4, WEBM, MOV, and AVI</strong>. Maximum
               file size per upload is <strong>100MB</strong> on both Free and
-              Pro plans. Audio tracks are normalized automatically to 16kHz mono
-              before transcription.
+              Pro plans. Some files go to the provider unchanged. If you only want to send
+              audio, remove the video before upload.
             </p>
           </div>
 
@@ -102,10 +102,9 @@ export default function HelpCenterPage() {
               Transcription Modes
             </h2>
             <p className="text-xs text-muted leading-relaxed">
-              Choose between <strong>Fast Mode</strong> (Groq
-              Whisper-large-v3-turbo for rapid speech-to-text + structured AI
-              insights) and <strong>Speaker Detection Mode</strong> (Deepgram
-              Nova-3 diarization for separating multi-person calls).
+              <strong>Fast transcription</strong> tries Groq Whisper first.
+              <strong>Speaker detection</strong> tries Deepgram Nova-3 first. If
+              transcription fails, the server can try the other provider.
             </p>
           </div>
 
@@ -115,10 +114,9 @@ export default function HelpCenterPage() {
               Data Privacy &amp; Security
             </h2>
             <p className="text-xs text-muted leading-relaxed">
-              Audio files are encrypted via TLS in transit, purged from
-              temporary server disk immediately after transcription, and never
-              used by MeetMind AI to train models. Database rows are protected by
-              Supabase Row-Level Security.
+              The server attempts to delete temporary uploads after processing. Your
+              transcript and notes are saved separately. Only upload recordings you have
+              permission to share with the processing services.
             </p>
           </div>
         </div>
@@ -149,9 +147,8 @@ export default function HelpCenterPage() {
                 Prepare Your Recording:
               </strong>{" "}
               Export or save your Zoom, Google Meet, Microsoft Teams, or voice
-              memo recording as MP3, WAV, M4A, MP4, WEBM, MOV, or AVI under
-              100MB. For 60+ minute video recordings, extracting audio-only M4A
-              or MP3 dramatically accelerates upload speed.
+              memo recording in a supported format up to 100 MB. For a large video, try
+              exporting just the audio.
             </li>
             <li>
               <strong className="text-foreground">
@@ -164,18 +161,15 @@ export default function HelpCenterPage() {
               >
                 New Meeting
               </Link>
-              , choose your preferred summary output language (e.g., English,
-              Hindi, Spanish, French, German) and pick either Fast Mode or
-              Speaker Detection Mode.
+              , select Fast transcription or Speaker detection and choose English Output or Original Language Output for the notes.
             </li>
             <li>
               <strong className="text-foreground">
                 Review, Query &amp; Export:
               </strong>{" "}
-              Inspect the timestamped transcript, executive summary, extracted
-              decisions, and action items. Use the AI Chat Assistant to ask
-              grounded follow-up questions or export clean Markdown (.md) notes
-              to Notion, Slack, or Jira.
+              Check the transcript, names, decisions and task owners. Ask a follow-up
+              question in chat or download Markdown or plain text. Both downloads include
+              the transcript.
             </li>
           </ol>
         </section>
@@ -193,11 +187,9 @@ export default function HelpCenterPage() {
                   What happens if my file exceeds 100MB?
                 </h3>
                 <p>
-                  Files larger than 100MB trigger a validation alert before
-                  upload begins. Because speech recognition only analyzes audio
-                  frequencies, stripping the video track into a 64 kbps mono MP3
-                  or M4A shrinks a 500MB MP4 recording down to roughly 25MB with
-                  zero loss in transcription accuracy.
+                  The uploader rejects files over 100 MB. Try extracting the audio to a
+                  separate file. Check its size and listen for quiet voices before
+                  uploading.
                 </p>
               </div>
 
@@ -206,11 +198,9 @@ export default function HelpCenterPage() {
                   How fast is processing?
                 </h3>
                 <p>
-                  Processing time depends on audio duration, upload bandwidth,
-                  and the selected mode. Fast Mode typically completes
-                  transcription and Llama 3.3 summarization within seconds to a
-                  minute for standard 30-minute meetings, while Speaker Detection
-                  Mode runs full multi-speaker diarization across segments.
+                  Processing time depends on file size, recording length, network speed
+                  and service availability. If an error appears, check History for a saved
+                  meeting before uploading again.
                 </p>
               </div>
 
@@ -219,11 +209,9 @@ export default function HelpCenterPage() {
                   What languages are supported?
                 </h3>
                 <p>
-                  Whisper speech recognition supports over 40 languages
-                  including English, Spanish, French, German, Portuguese,
-                  Italian, Dutch, Japanese, Korean, Chinese, Hindi, Tamil,
-                  Telugu, Marathi, Bengali, Arabic, and Russian with automatic
-                  language detection and optional summary translation.
+                  The service tries to detect the language. Choose English or the detected
+                  language for notes. Unknown language codes default to English. The
+                  transcript viewer can request an English translation.
                 </p>
               </div>
 
@@ -232,9 +220,8 @@ export default function HelpCenterPage() {
                   How do I delete my recordings or account data?
                 </h3>
                 <p>
-                  Raw audio/video files are deleted automatically from our
-                  temporary server storage immediately after transcription. You
-                  can delete individual meeting records anytime from your{" "}
+                  The server attempts to clean up temporary files when processing
+                  ends. You can delete individual meeting records from your{" "}
                   <Link
                     href="/history"
                     className="text-accent-blue underline hover:text-foreground"

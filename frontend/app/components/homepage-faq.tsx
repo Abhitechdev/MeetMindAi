@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { HelpCircle, ChevronRight, ChevronDown } from "lucide-react";
 
-export const HOMEPAGE_FAQS = [
+const HOMEPAGE_FAQS = [
   {
     question: "What file formats does MeetMind AI support?",
     answer:
@@ -13,7 +13,7 @@ export const HOMEPAGE_FAQS = [
   {
     question: "How does MeetMind AI process meeting audio?",
     answer:
-      "MeetMind AI uses Whisper models for speech-to-text transcription and high-capacity language models to generate executive summaries, key decisions, and action items.",
+      "Fast transcription starts with Groq Whisper. Speaker detection starts with Deepgram. If transcription fails, the other service may receive the file. A language model drafts notes from the transcript.",
   },
   {
     question: "Is there a meeting bot joining my call?",
@@ -23,12 +23,11 @@ export const HOMEPAGE_FAQS = [
   {
     question: "Is my meeting data used to train AI models?",
     answer:
-      "No. We process your audio recordings securely and never use your private meeting transcripts or summaries to train public AI models.",
+      "MeetMind does not train its own models on your meetings. Outside services process recordings and text under their own data handling terms. Review the privacy policy before uploading sensitive material.",
   },
 ];
 
 export default function HomepageFaq() {
-  // Open first item by default for immediate context, others collapsible
   const [openIndices, setOpenIndices] = useState<number[]>([0, 1, 2, 3]);
 
   const toggleIndex = (idx: number) => {
@@ -39,6 +38,15 @@ export default function HomepageFaq() {
 
   return (
     <section className="relative my-20 max-w-4xl mx-auto px-4 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: HOMEPAGE_FAQS.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      }) }} />
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 rounded-full border border-card-border bg-surface/30 px-3.5 py-1 text-xs font-medium text-muted mb-4 shadow-sm">
           <HelpCircle className="w-3.5 h-3.5 text-accent-purple" />

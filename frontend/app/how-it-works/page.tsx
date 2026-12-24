@@ -3,7 +3,7 @@ import HowItWorksContent from "./how-it-works-content";
 
 export const metadata: Metadata = {
   title: "How It Works | Audio Transcription to AI Action Items | MeetMind AI",
-  description: "Learn how MeetMind AI transforms recorded meetings into accurate transcripts, executive summaries, decisions, and action items in four simple steps.",
+  description: "Upload an approved recording, choose a transcription mode, review the notes and export your results.",
   alternates: {
     canonical: "/how-it-works",
   },
@@ -38,13 +38,13 @@ const jsonLd = {
       "@type": "HowToStep",
       position: 2,
       name: "AI Transcription",
-      text: "Our transcription pipeline uses Whisper and Deepgram models to convert spoken words into an accurate, timestamped transcript.",
+      text: "Choose Fast transcription or Speaker detection. The transcript can include timed sections and numbered speaker labels.",
     },
     {
       "@type": "HowToStep",
       position: 3,
       name: "Meeting Summary & Action Items",
-      text: "Language models digest the full transcript to extract executive summaries, key decisions, and a categorized action item checklist.",
+      text: "A language model drafts a summary, decisions and tasks from the transcript. Check names and dates before sharing.",
     },
     {
       "@type": "HowToStep",

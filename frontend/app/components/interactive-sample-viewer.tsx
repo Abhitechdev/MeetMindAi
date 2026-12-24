@@ -3,30 +3,30 @@
 import { useState } from "react";
 
 const DEMO_DATA = {
-  transcript: `[00:00:05] Abhishek: Welcome team to our Q3 product sync. Today we need to align on the Whisper transcription pipeline and API rate limit safeguards.
-[00:00:18] Sarah: I've verified the Whisper processing pipeline on GPU workers. Processing time depends on audio duration, network conditions, and the selected transcription mode.
-[00:00:32] Abhishek: That's a huge speedup. What about user file size constraints?
-[00:00:41] Sarah: We capped client audio uploads at 100MB to prevent memory overhead on free tier instances. Supported formats are MP3, WAV, M4A, MP4, WEBM, MOV, and AVI.
-[00:00:58] Abhishek: Perfect. Let's make sure the executive summary highlights key decisions and action items cleanly. Meeting adjourned.`,
-  executiveSummary: "The team reviewed Q3 product benchmarks for the Whisper transcription pipeline. Processing time depends on audio duration, network conditions, and the selected transcription mode. Upload safeguards were confirmed with a 100MB file limit supporting major audio/video formats.",
+  transcript: `[00:00:05] Anika: Friday is the staff preview. Are we ready to invite customers too?
+  [00:00:18] Sam: Let’s wait until Monday. Support needs the weekend to check the sign-up form.
+  [00:00:32] Anika: Agreed. I’ll pause the email. Can you test the form on mobile?
+  [00:00:41] Sam: Yes. I’ll post the results for support on Friday.
+  [00:00:58] Anika: Thanks. We’ll only send customer invitations after support signs off.`,
+  executiveSummary: "Staff can try the new sign-up form on Friday. Monday is the earliest date for customer invitations, and support needs to approve the form first.",
   keyDecisions: [
-    "GPU worker optimizations finalized for the transcription pipeline.",
-    "File upload limit capped at 100MB for optimal server stability.",
-    "Supported formats expanded to include MP3, WAV, M4A, MP4, WEBM, MOV, and AVI."
+    "Keep Friday’s preview open to staff only.",
+    "Wait until at least Monday for customer invitations.",
+    "Get support approval before sending the email."
   ],
   actionItems: [
-    "Sarah to monitor GPU memory utilization during peak traffic hours.",
-    "Abhishek to publish updated format guidelines in the Help Center.",
-    "DevOps team to enforce row-level security policies on Supabase audio storage."
+    "Anika to pause the customer email.",
+    "Sam to test the sign-up form on mobile.",
+    "Sam to share test results with support on Friday."
   ],
   nextSteps: [
-    "Deploy updated Whisper processing worker image to production cluster.",
-    "Run automated validation checks on multi-language transcript accuracy.",
-    "Monitor free-tier meeting credit usage spikes."
+    "Review the mobile test results.",
+    "Confirm support approval.",
+    "Revisit the invitation date on Monday."
   ],
   chatSample: [
-    { q: "What is the maximum file size supported?", a: "The upload limit is 100MB per file, supporting MP3, WAV, M4A, MP4, WEBM, MOV, and AVI formats." },
-    { q: "How long does a 30-minute recording take to process?", a: "With GPU worker optimization, a 30-minute recording is processed in under 45 seconds." }
+    { q: "Who can try the form on Friday?", a: "The Friday preview is for staff only." },
+    { q: "When can we invite customers?", a: "Monday at the earliest, once support approves the form." }
   ]
 };
 
@@ -42,7 +42,7 @@ const TABS: TabItem[] = [
   { id: "summary", label: "Executive Summary", icon: "📝", activeColor: "bg-purple-500" },
   { id: "decisions", label: "Key Decisions", icon: "⚡", count: DEMO_DATA.keyDecisions.length, activeColor: "bg-amber-500" },
   { id: "actions", label: "Action Items", icon: "✅", count: DEMO_DATA.actionItems.length, activeColor: "bg-emerald-500" },
-  { id: "transcript", label: "Verbatim Transcript", icon: "🎙️", activeColor: "bg-blue-500" },
+  { id: "transcript", label: "Sample Transcript", icon: "🎙️", activeColor: "bg-blue-500" },
   { id: "chat", label: "AI Assistant Chat", icon: "🧠", activeColor: "bg-indigo-500" },
 ];
 
@@ -58,7 +58,7 @@ export default function InteractiveSampleViewer() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-card-border">
           <div>
             <h2 className="text-2xl font-bold text-foreground">Interactive Sample Output Viewer</h2>
-            <p className="text-sm text-muted mt-1">Explore actual AI output structure generated from meeting recordings.</p>
+            <p className="text-sm text-muted mt-1">Follow a fictional release discussion from transcript to follow-up tasks.</p>
           </div>
           <div className="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-semibold">
             <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse" />

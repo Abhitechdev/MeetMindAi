@@ -15,13 +15,13 @@ const STEPS = [
   {
     number: "02",
     title: "AI Transcription",
-    desc: "Our transcription pipeline uses Whisper models (Fast Mode) and Deepgram (Speaker Detection Mode) to convert spoken words into an accurate, timestamped transcript.",
+    desc: "Choose Fast transcription or Speaker detection. The transcript can include timed sections and numbered speaker labels.",
     icon: "🎙️",
   },
   {
     number: "03",
     title: "Meeting Summary & Action Items",
-    desc: "Advanced language models digest the full transcript to extract the core discussion, creating an executive summary, key decisions, and a categorized action item checklist in seconds.",
+    desc: "A language model drafts a summary, decisions and tasks from the transcript. Check names and dates before sharing.",
     icon: "🧠",
   },
   {
@@ -100,8 +100,8 @@ export default function HowItWorksContent() {
         {/* Live Interface Preview Section */}
         <div className="mt-24 max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Real Interface Walkthrough</h2>
-            <p className="text-sm text-muted">See how transcripts, executive summaries, decisions, and action items render in the actual production interface.</p>
+            <h2 className="text-2xl font-bold text-foreground mb-2">Explore a sample meeting</h2>
+            <p className="text-sm text-muted">Switch between a fictional transcript, draft notes, decisions and follow-up questions.</p>
           </div>
           <UIPreviewShowcase />
         </div>

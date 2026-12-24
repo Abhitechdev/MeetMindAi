@@ -13,11 +13,11 @@ import {
 export const metadata: Metadata = {
   title: "Security & Data Protection | MeetMind AI",
   description:
-    "Learn about MeetMind AI's privacy-first architecture, TLS/AES-256 encryption, Supabase Row-Level Security, immediate audio cleanup, and third-party subprocessor policies.",
+    "See what happens to your recording, where meeting notes are saved and which providers process files, text and payments.",
   openGraph: {
     title: "Security & Data Protection | MeetMind AI",
     description:
-      "Learn about MeetMind AI's privacy-first architecture, data retention policies, and encryption.",
+      "How MeetMind handles meeting uploads, access to saved notes and third-party processing.",
     url: "https://www.meetmindai.co.in/security",
     siteName: "MeetMind AI",
     images: [
@@ -43,23 +43,23 @@ const subprocessors = [
     dataScope: "Account email, meeting transcripts, summaries, action items, decisions, and plan status.",
   },
   {
-    provider: "Groq (Whisper Large v3 Turbo & Llama 3.3 70B)",
-    role: "Fast Mode speech-to-text and LLM summary/action extraction",
-    dataScope: "Preprocessed audio for transcription; transcript text for summarization and chat.",
+    provider: "Groq",
+    role: "Whisper Large v3 Turbo transcription and text analysis",
+    dataScope: "Original or converted media for transcription. Meeting text and prompts for analysis when configured.",
   },
   {
     provider: "Deepgram (Nova-3)",
     role: "Speaker Detection Mode multi-speaker diarization",
-    dataScope: "Preprocessed audio when Speaker Detection Mode is selected.",
+    dataScope: "Original or converted media for speaker detection or a retry after a Groq transcription error.",
   },
   {
-    provider: "NVIDIA NIM (Llama 3.3 70B)",
-    role: "Secondary/fallback LLM inference for summarization & chat",
-    dataScope: "Transcript text only (never raw audio).",
+    provider: "NVIDIA NIM",
+    role: "Text analysis when configured instead of Groq",
+    dataScope: "Meeting text and questions for summaries, translation and chat.",
   },
   {
     provider: "Razorpay",
-    role: "PCI-DSS compliant checkout for one-time Pro upgrades",
+    role: "Checkout for one-time Pro upgrades",
     dataScope: "Order ID, payment ID, and payment method processed directly by Razorpay.",
   },
 ];
@@ -93,13 +93,12 @@ export default function SecurityPage() {
       <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8 lg:px-8">
         <div className="mx-auto max-w-3xl text-center mb-16">
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
-            Privacy-First Security Architecture
+            How MeetMind handles meeting data
           </h1>
           <p className="text-lg leading-8 text-muted">
-            Your meeting recordings contain sensitive product plans, customer
-            discussions, and internal decisions. MeetMind AI is engineered with
-            ephemeral media handling, strict database tenant isolation, and
-            transparent third-party disclosures.
+            Before uploading a recording, check that you can share it with the services
+            listed below. Your recording, the text we save and any copies you download
+            have different lifetimes.
           </p>
         </div>
 
@@ -109,14 +108,12 @@ export default function SecurityPage() {
               <Lock className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-bold text-foreground mb-3">
-              Encryption in Transit and at Rest
+              Sending a recording
             </h2>
             <p className="text-muted leading-relaxed text-sm">
-              All traffic between your browser, our Next.js frontend, our
-              FastAPI audio pipeline, and Supabase is encrypted using TLS 1.2+.
-              Stored transcripts, executive summaries, decisions, and action
-              items are encrypted at rest with AES-256 on Supabase-managed
-              PostgreSQL volumes.
+              Our transcription requests use HTTPS. Some recordings go to the provider
+              unchanged, including small MP4 files that may contain video. If you only
+              want to share audio, extract it before uploading.
             </p>
           </div>
 
@@ -125,14 +122,12 @@ export default function SecurityPage() {
               <Database className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-bold text-foreground mb-3">
-              Row-Level Security &amp; Tenant Isolation
+              Access to saved meetings
             </h2>
             <p className="text-muted leading-relaxed text-sm">
-              Every API call authenticates with a signed Supabase JWT Bearer
-              token. PostgreSQL Row-Level Security (RLS) policies bind every
-              meeting, transcript, action item, and decision row to the
-              authenticated <code className="text-foreground">user_id</code>,
-              preventing cross-account data access at the database layer.
+              The meeting API verifies your Supabase session. It uses your access token
+              for database requests and relies on PostgreSQL row-level security policies.
+              The History view requests meetings associated with your account.
             </p>
           </div>
 
@@ -141,15 +136,13 @@ export default function SecurityPage() {
               <FileX className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-bold text-foreground mb-3">
-              Ephemeral Audio Storage &amp; Immediate Deletion
+              Temporary files and saved notes
             </h2>
             <p className="text-muted leading-relaxed text-sm">
-              Uploaded audio and video files are written temporarily to local
-              processing disk solely for FFmpeg 16kHz mono conversion and
-              streaming to transcription APIs. Our backend deletes the temporary
-              media file immediately after transcription completes (or fails).
-              Deleting a meeting in your History permanently removes its
-              transcript and summary rows from our database.
+              The server writes your upload to a temporary file. When conversion is
+              needed, it tries to create a mono MP3. It attempts to remove the converted
+              copy after transcription and the original upload when processing ends.
+              Transcripts and summaries are saved separately in Supabase.
             </p>
           </div>
 
@@ -158,14 +151,13 @@ export default function SecurityPage() {
               <Shield className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-bold text-foreground mb-3">
-              No Model Training &amp; Bot-Free Capture
+              Recording and sharing
             </h2>
             <p className="text-muted leading-relaxed text-sm">
-              MeetMind AI never sends third-party bots into your live Zoom,
-              Meet, or Teams calls, and never uses your private recordings or
-              transcripts to train or fine-tune AI models. You can export your
-              notes anytime in Markdown or TXT format or request full account
-              removal within 30 days.
+              MeetMind works with files you upload after a call. No bot joins the
+              conversation. Both Markdown and plain-text downloads include the transcript.
+              Deleting a meeting from History cannot recall an attachment you sent to
+              someone else.
             </p>
           </div>
         </div>
@@ -176,11 +168,9 @@ export default function SecurityPage() {
             Infrastructure &amp; AI Subprocessors
           </h2>
           <p className="text-sm text-muted mb-6 leading-relaxed">
-            MeetMind AI relies on specialized commercial providers for speech
-            recognition, LLM inference, database hosting, and payments. Deleting
-            local temporary files or database records removes data from MeetMind
-            AI, while transient API logs at subprocessors remain subject to
-            their respective commercial policies.
+            Fast mode tries Groq first. Speaker detection tries Deepgram first. If the
+            initial transcription fails, the server can send the recording to the other
+            provider. Each provider has its own data handling and retention terms.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-card-border bg-surface">
             <table className="w-full text-left border-collapse text-sm">
@@ -219,10 +209,9 @@ export default function SecurityPage() {
             Browser Hardening &amp; Responsible Disclosure
           </h2>
           <p className="text-muted max-w-2xl mx-auto mb-6 text-sm leading-relaxed">
-            MeetMind AI enforces strict HTTP security headers including Content
-            Security Policy (CSP), HSTS preload, X-Content-Type-Options, and
-            cryptographic Razorpay payment signature verification. If you
-            discover a security vulnerability, please email{" "}
+            MeetMind sets a Content Security Policy and HTTP Strict Transport
+            Security headers. The backend checks Razorpay signatures before
+            applying an upgrade. If you find a security issue, please email{" "}
             <a
               href="mailto:meetmindai.help@zohomail.in"
               className="text-accent-blue underline hover:text-foreground"
@@ -233,13 +222,13 @@ export default function SecurityPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm text-foreground/80">
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4 text-green-500" /> TLS 1.2+ &amp; AES-256
+              <CheckCircle className="h-4 w-4 text-green-500" /> HTTPS requests
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4 text-green-500" /> Row-Level Security
             </div>
             <div className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-green-500" /> Immediate Audio Cleanup
+              <KeyRound className="h-4 w-4 text-green-500" /> Session checks
             </div>
           </div>
         </div>

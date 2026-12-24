@@ -25,7 +25,7 @@ const endpoints = [
     method: "POST",
     path: "/process-meeting",
     summary:
-      "Accepts a multipart/form-data upload (file, output_language, mode) up to 100MB. Preprocesses audio to 16kHz mono, transcribes via Whisper or Deepgram Nova-3, extracts structured JSON via Llama 3.3 70B, and persists records to Supabase.",
+      "Accepts file, output_language and mode as multipart form data. Checks the 100 MB limit, transcribes the file, requests a summary and saves meeting records to Supabase.",
   },
   {
     method: "GET",
@@ -55,7 +55,7 @@ const endpoints = [
     method: "GET",
     path: "/actions & /decisions",
     summary:
-      "Lists extracted action items and decision logs across meetings; PUT /actions/{id}/status toggles task completion state.",
+      "Returns tasks or decisions. PUT /actions/{id}/status updates a task using the status supplied in the request body.",
   },
   {
     method: "GET",
@@ -67,10 +67,12 @@ const endpoints = [
 
 const statusCodes = [
   { code: "200 OK", desc: "Request succeeded and structured JSON payload returned." },
-  { code: "400 Bad Request", desc: "Unsupported file format, empty audio, or malformed JSON body." },
-  { code: "401 Unauthorized", desc: "Missing or expired Supabase Bearer JWT access token." },
-  { code: "402 Payment Required", desc: "Account has reached the Free plan 3-meeting limit; upgradeRequired: true returned." },
-  { code: "413 Payload Too Large", desc: "Uploaded media file exceeds the 100MB maximum upload threshold." },
+  { code: "400 Bad Request", desc: "Unsupported file extension or upload over 100 MB." },
+  { code: "401 Unauthorized", desc: "Missing or invalid Supabase access token." },
+  { code: "403 Forbidden", desc: "The meeting limit was reached (upgradeRequired is true), or the requested chat is inaccessible." },
+  { code: "422 Unprocessable Entity", desc: "Required form fields are missing or the request body fails validation." },
+  { code: "429 Too Many Requests", desc: "Upload requests are limited to five per minute per user on each server process." },
+  { code: "500 Internal Server Error", desc: "Processing failed. Check History before retrying because a record may already have been saved." },
 ];
 
 export default function ApiDocsPage() {
@@ -107,9 +109,8 @@ export default function ApiDocsPage() {
             MeetMind AI API Reference
           </h1>
           <p className="text-lg text-muted max-w-3xl leading-relaxed">
-            Technical documentation for the FastAPI service powering MeetMind
-            AI&apos;s audio preprocessing, Whisper/Deepgram transcription, and
-            Llama 3.3 structured intelligence pipeline.
+            These are the endpoints the MeetMind web app uses for uploads, transcription,
+            meeting notes and chat. The examples use a signed-in account.
           </p>
         </div>
 
@@ -124,8 +125,8 @@ export default function ApiDocsPage() {
               Media uploads use standard{" "}
               <code className="text-foreground">multipart/form-data</code>{" "}
               accepting MP3, WAV, M4A, MP4, WEBM, MOV, and AVI files up to
-              100MB. Temporary disk files are purged immediately after
-              transcription.
+              100 MB. The server attempts to remove temporary uploads when processing
+              ends.
             </p>
           </div>
 
@@ -135,13 +136,12 @@ export default function ApiDocsPage() {
               Supabase JWT Auth
             </h2>
             <p className="text-sm text-muted leading-relaxed">
-              All endpoints require an{" "}
+              The endpoints below require an{" "}
               <code className="text-foreground">
                 Authorization: Bearer &lt;jwt&gt;
               </code>{" "}
-              header issued by Supabase Auth. Self-serve developer API keys and
-              outbound webhooks are currently on our{" "}
-              <strong className="text-foreground">Roadmap</strong>.
+              header with a Supabase access token. The app does not issue separate
+              developer API keys or send outbound webhooks.
             </p>
           </div>
 
@@ -151,10 +151,9 @@ export default function ApiDocsPage() {
               Row-Level Isolation
             </h2>
             <p className="text-sm text-muted leading-relaxed">
-              Every query is scoped by the verified{" "}
-              <code className="text-foreground">user.id</code> claim and
-              enforced by PostgreSQL Row-Level Security (RLS) policies in
-              Supabase.
+              The API validates the session and uses the supplied bearer token when
+              querying Supabase. Access depends on database policies and the account
+              filters used by each endpoint.
             </p>
           </div>
         </div>
@@ -166,9 +165,10 @@ export default function ApiDocsPage() {
           </h2>
           <p className="text-sm text-muted mb-4 leading-relaxed">
             Set <code className="text-foreground">mode</code> to{" "}
-            <code className="text-foreground">fast</code> (Whisper-large-v3-turbo)
-            or <code className="text-foreground">speaker</code> (Deepgram
-            Nova-3 diarization), and specify your desired{" "}
+            <code className="text-foreground">fast</code> for Whisper or{" "}
+            <code className="text-foreground">meeting</code> for Deepgram
+            speaker detection. Either can retry with the other provider.
+            Choose English or Original Language for{" "}
             <code className="text-foreground">output_language</code>.
           </p>
           <div className="rounded-xl border border-card-border overflow-hidden bg-[#0d1117] mb-6">
@@ -192,22 +192,25 @@ export default function ApiDocsPage() {
             <div className="bg-[#161b22] px-4 py-2 border-b border-card-border flex items-center gap-2">
               <Server className="h-4 w-4 text-muted" />
               <span className="text-xs font-mono text-muted">
-                200 OK — Structured JSON Response
+                200 OK — Example upload response
               </span>
             </div>
             <div className="p-6 overflow-x-auto text-sm font-mono text-blue-300">
               <pre>{`{
-  "meeting_id": "8a4f2c10-...",
-  "title": "Q3 Architecture & Sprint Review",
-  "detected_language": "English",
-  "executiveSummary": "Team finalized API rate limits and assigned database indexing tasks.",
-  "sentiment": "Positive",
-  "priority": "High",
-  "decisions": ["Adopt 16kHz mono FFmpeg preprocessing before transcription"],
-  "actionItems": [
-    { "task": "Add PostgreSQL composite index on meetings(user_id, created_at)", "status": "pending" }
+  "id": "8a4f2c10-9f41-4b57-9ad3-2abdf82ea9b4",
+  "title": "Release check",
+  "language": "English",
+  "transcript": "The staging build is ready for testing.",
+  "segments": [
+    { "start": 0, "end": 3.2, "text": "The staging build is ready for testing." }
   ],
-  "transcript": "..."
+  "executiveSummary": "The team can test the staging build.",
+  "decisions": [],
+  "actionItems": [],
+  "nextSteps": ["Test the staging build"],
+  "tags": ["Release"],
+  "sentiment": "Neutral",
+  "priority": "Medium"
 }`}</pre>
             </div>
           </div>

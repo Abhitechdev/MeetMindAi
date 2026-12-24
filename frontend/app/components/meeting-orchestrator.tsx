@@ -64,22 +64,22 @@ export default function MeetingOrchestrator() {
     handleSetSample({
       id: "demo_sample_meeting_01",
       title: "Sprint Planning & Whisper Pipeline Architecture Sync",
-      transcript: "[00:00:05] Abhishek: Welcome team to our sprint planning session. Today we need to align on our Whisper transcription pipeline and file size constraints.\n[00:00:18] Sarah: The GPU transcription worker achieves sub-minute transcription for typical hour-long files. I recommend keeping client uploads capped at 100MB to avoid memory overhead.\n[00:00:32] Abhishek: Agreed on the 100MB limit. What formats are enabled right now?\n[00:00:41] Sarah: MP3, WAV, M4A, MP4, WEBM, MOV, and AVI are all tested and supported.\n[00:00:54] Abhishek: Great. Let's make sure the action items and key decisions are exported in Markdown and TXT for our issue tracker. Let's get to work.",
+      transcript: "[00:00:05] Abhishek: Welcome team to our sprint planning session. Today we need to align on our Whisper transcription pipeline and file size constraints.\n[00:00:18] Sarah: I suggest keeping the 100 MB upload limit. I will check sample files of different sizes.\n[00:00:32] Abhishek: Agreed on the 100MB limit. What formats are enabled right now?\n[00:00:41] Sarah: MP3, WAV, M4A, MP4, WEBM, MOV, and AVI are supported upload formats.\n[00:00:54] Abhishek: Great. Let's make sure the action items and key decisions are exported in Markdown and TXT for our issue tracker. Let's get to work.",
       segments: [
         { start: 5, end: 17, text: "Welcome team to our sprint planning session. Today we need to align on our Whisper transcription pipeline and file size constraints." },
-        { start: 18, end: 31, text: "The GPU transcription worker achieves sub-minute transcription for typical hour-long files. I recommend keeping client uploads capped at 100MB to avoid memory overhead." },
+        { start: 18, end: 31, text: "I suggest keeping the 100 MB upload limit. I will check sample files of different sizes." },
         { start: 32, end: 40, text: "Agreed on the 100MB limit. What formats are enabled right now?" },
-        { start: 41, end: 53, text: "MP3, WAV, M4A, MP4, WEBM, MOV, and AVI are all tested and supported." },
+        { start: 41, end: 53, text: "MP3, WAV, M4A, MP4, WEBM, MOV, and AVI are supported upload formats." },
         { start: 54, end: 68, text: "Great. Let's make sure the action items and key decisions are exported in Markdown and TXT for our issue tracker. Let's get to work." }
       ],
       executiveSummary: "The engineering team reviewed the Whisper transcription pipeline performance and confirmed a 100MB upload ceiling supporting MP3, WAV, M4A, MP4, WEBM, MOV, and AVI formats. Tasks and decisions will be exported in Markdown and plain text.",
       decisions: [
-        "Cap file uploads at 100MB to maintain server stability on free tier instances.",
+        "Keep the file upload limit at 100 MB.",
         "Support MP3, WAV, M4A, MP4, WEBM, MOV, and AVI formats for meeting recordings.",
         "Standardize client-side meeting note exports on Markdown (.md) and plain text (.txt)."
       ],
       actionItems: [
-        "Sarah to monitor GPU memory utilization during peak traffic hours.",
+        "Sarah to check sample files of different sizes.",
         "Abhishek to publish updated audio format guidelines in the Help Center.",
         "DevOps team to verify row-level security policies on Supabase database tables."
       ],

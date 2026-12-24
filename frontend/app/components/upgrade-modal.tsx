@@ -122,14 +122,14 @@ export default function UpgradeModal({ isOpen, onClose }: UpgradeModalProps) {
 
               {/* Pro */}
               <div className="rounded-xl border border-purple-500/50 bg-purple-500/10 p-6 flex flex-col relative">
-                <div className="absolute top-0 right-0 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">Most Popular</div>
+                <div className="absolute top-0 right-0 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">One-time upgrade</div>
                 <div className="text-xl font-bold text-foreground mb-1">Pro</div>
                 <div className="text-2xl font-bold text-foreground mb-4">₹299 <span className="text-sm font-normal text-muted">one-time</span></div>
                 <ul className="text-sm text-foreground space-y-2 mb-6 flex-grow">
                   <li className="flex items-center gap-2 text-purple-400">✓ 100 Meetings</li>
-                  <li className="flex items-center gap-2">✓ Unlimited AI Chat</li>
-                  <li className="flex items-center gap-2">✓ Priority Processing</li>
-                  <li className="flex items-center gap-2">✓ Future Premium Features</li>
+                  <li className="flex items-center gap-2">✓ Meeting chat</li>
+                  <li className="flex items-center gap-2">✓ Speaker detection</li>
+                  <li className="flex items-center gap-2">✓ Markdown and text downloads</li>
                 </ul>
                 <button
                   className="w-full rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none"

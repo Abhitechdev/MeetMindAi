@@ -76,15 +76,15 @@ const faqs = [
   },
   {
     q: "Can I request my data to be deleted?",
-    a: "Yes. Send us an email with the subject 'Data Deletion Request' and we'll process it within 72 hours.",
+    a: "Yes. Email us with the subject 'Data Deletion Request' and specify whether you want to remove a meeting or your account. See the Privacy Policy for retention details.",
   },
   {
     q: "Is my meeting audio stored permanently?",
-    a: "No. Audio files are processed in real-time and deleted immediately after transcription. Only the generated text is stored.",
+    a: "MeetMind processes uploaded recordings using temporary files and attempts to remove them when processing ends. The transcript, summary and related records are saved separately.",
   },
   {
-    q: "How do I cancel or change my subscription?",
-    a: "Email us with your account email and we'll assist with any plan changes or cancellations.",
+    q: "Do I need to cancel a Pro subscription?",
+    a: "Pro is a one-time purchase without automatic renewals. For billing help, email us with your order or payment ID.",
   },
 ];
 

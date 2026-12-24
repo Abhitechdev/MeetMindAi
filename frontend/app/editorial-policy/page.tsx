@@ -4,7 +4,7 @@ import GradientBackground from "@/app/components/gradient-background";
 export const metadata = {
   title: "Editorial Policy | MeetMind AI",
   description:
-    "Learn about MeetMind AI's editorial standards, single-maintainer engineering review process, advertising independence, technical fact-checking, and AI usage disclosures.",
+    "How MeetMind AI documents product features, uses AI in writing, distinguishes examples from measurements and handles corrections.",
   alternates: {
     canonical: "/editorial-policy",
   },
@@ -29,109 +29,57 @@ export default function EditorialPolicyPage() {
             Editorial Policy &amp; Content Standards
           </h1>
           <p className="text-sm text-muted mb-6">
-            Effective Date: 04 July 2026 &middot; Last Updated: 14 December 2026
+            Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
           </p>
           <p className="text-lg text-muted mb-8 leading-relaxed">
-            At MeetMind AI, we hold our documentation, educational articles,
-            benchmark comparisons, and product guides to rigorous standards of
-            technical accuracy, transparency, and practical utility for
-            engineers, researchers, and distributed teams.
+            Our guides cover recording, transcription and follow-up work. Here’s how to
+            tell which steps happen in MeetMind and which ones you’ll need to do yourself.
           </p>
 
           <div className="space-y-8 text-muted leading-relaxed">
             <section className="space-y-3">
               <h2 className="text-2xl font-bold text-foreground">
-                1. Authentic Single-Maintainer Review Process
+                1. Who publishes the guides
               </h2>
               <p>
-                MeetMind AI is developed and maintained by founder and lead
-                developer <strong>Abhishek</strong>. Every public page—including
-                engineering blog articles, Help Center troubleshooting guides,
-                API reference documentation, and release notes—passes through a
-                direct, accountable verification workflow:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  <strong>Problem-First Outlining:</strong> Articles and guides
-                  are structured around real operational challenges in speech
-                  recognition, audio preprocessing, meeting summarization, and
-                  privacy compliance rather than generic keyword targets.
-                </li>
-                <li>
-                  <strong>Codebase Verification:</strong> Every technical claim
-                  regarding Whisper-large-v3-turbo, Deepgram Nova-3 diarization,
-                  Llama 3.3 70B inference, FFmpeg 16kHz conversion, file size
-                  limits (100MB), or Supabase Row-Level Security is vetted
-                  directly against the active codebase by Abhishek.
-                </li>
-                <li>
-                  <strong>Primary Source Citations:</strong> References to
-                  external papers, open-source runtimes (such as CTranslate2 or
-                  Silero VAD), and regulatory frameworks (GDPR, India DPDP Act)
-                  are checked against official documentation before publication.
-                </li>
-                <li>
-                  <strong>Scheduled Maintenance Updates:</strong> Whenever
-                  models, upload limits, pricing tiers, or security controls
-                  change, affected guides and changelogs are revised with an
-                  updated timestamp.
-                </li>
-              </ul>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl font-bold text-foreground">
-                2. Responsible AI Assistance Disclosure
-              </h2>
-              <p>
-                Because we build AI productivity tooling, we maintain clear
-                boundaries around how language models are used in creating our
-                educational resources:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  <strong>Structural Drafting &amp; Editing:</strong> Language
-                  models may assist with outline structuring, grammar checks,
-                  and readability improvements on long-form technical explainers.
-                </li>
-                <li>
-                  <strong>Human Engineering Authority:</strong> No content is
-                  published unreviewed. Architectural diagrams, code snippets,
-                  limitations, and benchmark caveats are written, tested, and
-                  approved by a human developer to prevent synthetic filler or
-                  hallucinated specifications.
-                </li>
-              </ul>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl font-bold text-foreground">
-                3. Product Documentation Grounding
-              </h2>
-              <p>
-                We do not publish fabricated customer testimonials, inflated
-                accuracy guarantees, or unverified feature claims. If a
-                capability (such as self-serve developer API keys) is in active
-                planning rather than live in production, it is explicitly marked
-                as <em>&quot;Roadmap&quot;</em> or <em>&quot;Planned&quot;</em>.
-                All primary product pages reflect currently deployed software.
+                Abhishek, the founder and developer of MeetMind AI, is responsible for the
+                product documentation and blog. The articles draw on the application code,
+                provider documentation and worked examples.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-2xl font-bold text-foreground">
-                4. Advertising Independence &amp; Monetization Disclosure
+                2. How we use AI
               </h2>
               <p>
-                To keep our technical blog and educational guides freely
-                accessible without paywalls, MeetMind AI displays contextual and
-                personalized advertisements via <strong>Google AdSense</strong>{" "}
-                on public informational pages (ads are never injected inside
-                authenticated meeting workspaces). MeetMind AI does not accept
-                sponsored blog posts, paid tool placements, or undisclosed
-                affiliate rankings. Editorial opinions and competitor
-                comparisons remain completely independent of advertising
-                revenue.
+                We use AI tools to draft and revise articles, compare descriptions
+                with the code and check examples. Fictional conversations let us
+                explain common mistakes without publishing private recordings.
+                They do not represent customer feedback.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-2xl font-bold text-foreground">
+                3. Examples and test results
+              </h2>
+              <p>
+                A worked example shows how to calculate a result. A measurement should
+                identify the inputs, the method and what the test covered. For example, a
+                check with simulated provider responses can show which service the app
+                tries next. It cannot measure transcription accuracy.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-2xl font-bold text-foreground">
+                4. Advertising and editorial independence
+              </h2>
+              <p>
+                The blog is free to read. Published articles may carry Google AdSense ads
+                when enabled. Advertising does not determine the topics or conclusions of
+                our guides. We do not accept paid tool rankings or sponsored blog posts.
               </p>
             </section>
 
@@ -149,9 +97,9 @@ export default function EditorialPolicyPage() {
                 >
                   meetmindai.help@zohomail.in
                 </a>{" "}
-                with the page URL and details. Verified corrections are
-                applied promptly and reflected in the article&apos;s updated
-                date.
+                with the page URL, the passage in question and any supporting information.
+                When an article changes, its updated date appears alongside the
+                publication details.
               </p>
             </section>
           </div>

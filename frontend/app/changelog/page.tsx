@@ -30,7 +30,7 @@ const changelog = [
     changes: [
       "Updated Privacy Policy and Cookies Policy with explicit disclosures covering ephemeral audio/video cleanup, Whisper/Deepgram transcription retention, Razorpay billing verification data, and Google AdSense advertising cookie opt-out links.",
       "Optimized Next.js Edge middleware matchers so public marketing pages, blog articles, sitemap.xml, robots.txt, and ads.txt serve directly without unnecessary session overhead.",
-      "Expanded API Reference, Help Center, Integrations, Security, Accessibility, and FAQ documentation with verified architecture specifications grounded in the active codebase.",
+      "Expanded the API reference, troubleshooting guides and descriptions of third-party processing.",
     ],
     type: "improvement",
   },
@@ -39,10 +39,10 @@ const changelog = [
     version: "v2.1.0",
     title: "Hardware Accelerated Compositing & Editorial Verification",
     summary:
-      "Improved Core Web Vitals (LCP and INP) across landing and blog routes while formalizing publisher transparency.",
+      "Updated the landing page, blog and publisher information.",
     changes: [
-      "Optimized GPU compositing layers for background gradients and glassmorphism elements, eliminating paint flickering on mobile viewports.",
-      "Moved hero and language marquee components to pure server-rendered HTML and CSS keyframes, cutting main-thread JavaScript blocking time.",
+      "Adjusted the background layers on mobile screens.",
+      "Updated the homepage hero and language list.",
       "Added founder biography, editorial standards, and accessibility statement aligned with WCAG 2.1 AA targets.",
       "Introduced an interactive sample output viewer on the homepage for previewing transcript, summary, decision, and action item schemas prior to sign-up.",
     ],
@@ -55,10 +55,9 @@ const changelog = [
     summary:
       "Major architecture upgrade introducing dual-mode speech recognition and multi-meeting semantic search.",
     changes: [
-      "Upgraded Fast Mode speech-to-text to Groq-hosted Whisper-large-v3-turbo after FFmpeg 16kHz mono preprocessing, reducing transcription turnaround for long calls.",
+      "Added Fast transcription using Groq-hosted Whisper Large v3 Turbo and conditional FFmpeg conversion.",
       "Introduced Speaker Detection Mode powered by Deepgram Nova-3 for multi-speaker diarization in interviews, standups, and panel discussions.",
-      "Added Cross-Meeting Memory querying via Llama 3.3 70B so users can ask follow-up questions across stored meeting transcripts and decisions.",
-      "Resolved an edge case where very short recordings (under 30 seconds) produced incomplete structured JSON summaries.",
+      "Added questions across saved meetings and decisions.",
     ],
     type: "feature",
   },

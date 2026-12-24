@@ -5,7 +5,6 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/theme-provider";
 import { Navigation } from "./components/nav";
-import { Adsense } from "./components/Adsense";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -28,10 +27,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://www.meetmindai.co.in"),
   title: "MeetMind AI | Free AI Meeting Summaries & Audio Transcription",
   description:
-    "Upload meeting audio or video to instantly generate transcripts, action items, and summaries in multiple languages. Try MeetMind AI 2.0 free today.",
+    "Upload an audio or video recording to review the transcript, check decisions and export meeting notes. Start with three free meetings.",
   openGraph: {
     title: "MeetMind AI | Free AI Meeting Summaries & Audio Transcription",
-    description: "Upload meeting audio or video to instantly generate transcripts, action items, and summaries in multiple languages. Try MeetMind AI 2.0 free today.",
+    description: "Turn a recording into a transcript, a summary and a list of follow-up tasks.",
     url: "https://www.meetmindai.co.in",
     siteName: "MeetMind AI",
     images: [{ url: "/images/og-card.png", width: 1200, height: 630, alt: "MeetMind AI dashboard showing meeting transcript and AI summary" }],
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MeetMind AI | Free AI Meeting Summaries & Audio Transcription",
-    description: "Upload meeting audio or video to instantly generate transcripts, action items, and summaries in multiple languages.",
+    description: "Turn a recording into a transcript, a summary and a list of follow-up tasks.",
     images: ["/images/og-card.png"],
   },
   other: {
@@ -104,18 +103,12 @@ export default function RootLayout({
                 "@type": "WebSite",
                 name: "MeetMind AI",
                 url: "https://www.meetmindai.co.in",
-                potentialAction: {
-                  "@type": "SearchAction",
-                  target: "https://www.meetmindai.co.in/blog?q={search_term_string}",
-                  "query-input": "required name=search_term_string"
-                }
               }
             ]),
           }}
         />
       </head>
       <body className={`min-h-full flex flex-col bg-background text-foreground ${inter.className}`}>
-        <Adsense />
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-HS4WZF1K1M" strategy="lazyOnload" />
         <Script id="google-analytics" strategy="lazyOnload">
           {`

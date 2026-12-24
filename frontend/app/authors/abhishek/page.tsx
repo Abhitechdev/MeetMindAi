@@ -14,18 +14,18 @@ export const metadata = {
 const authoredGuides = [
   {
     href: "/blog/how-meetmind-ai-works",
-    title: "How MeetMind AI Works: End-to-End Pipeline Architecture",
-    desc: "Audio preprocessing, Whisper/Deepgram transcription, Llama 3.3 structured JSON extraction, and Supabase RLS.",
+    title: "How MeetMind AI turns an uploaded recording into meeting notes",
+    desc: "Follow the recording through conversion, transcription, summarization and storage.",
   },
   {
     href: "/blog/faster-whisper-explained",
-    title: "Faster Whisper Explained: Architecture & Quantization",
-    desc: "Technical deep dive into CTranslate2, INT8 quantization, and Silero VAD silence removal.",
+    title: "How to time a faster-whisper transcription properly",
+    desc: "Measure model setup and transcription separately in a local Python example.",
   },
   {
     href: "/blog/ai-meeting-assistant-privacy-recording-guide",
-    title: "AI Meeting Assistant Privacy & Recording Compliance Guide",
-    desc: "Practical checklist for GDPR, India DPDP Act, and consent-first meeting recording workflows.",
+    title: "Before you record a meeting, tell people where the audio will go",
+    desc: "An invitation, a script for the call and a plan for anyone who prefers written notes.",
   },
 ];
 
@@ -111,40 +111,26 @@ export default function AbhishekAuthorPage() {
             <p className="text-base leading-relaxed">
               Abhishek is the founder and lead developer of{" "}
               <strong>MeetMind AI</strong> and the creator of{" "}
-              <strong>AbhiTech Decoded</strong>. He built MeetMind AI to solve a
-              persistent engineering and collaboration bottleneck: valuable
-              decisions, technical trade-offs, and action commitments disappear
-              within hours after a call ends unless someone spends 30 minutes
-              manually writing notes.
+              <strong>AbhiTech Decoded</strong>. He built MeetMind to help people find
+              decisions and follow-up tasks in recordings after a meeting.
             </p>
             <p className="text-base leading-relaxed">
-              Rather than building another intrusive meeting bot that joins
-              live calls, Abhishek architected MeetMind AI around asynchronous,
-              bot-free file uploads. His production pipeline combines FFmpeg
-              16kHz mono acoustic normalization, Groq-hosted{" "}
-              <code className="text-foreground">whisper-large-v3-turbo</code>{" "}
-              for low-latency speech recognition, Deepgram Nova-3 for
-              multi-speaker diarization, and Llama 3.3 70B for structured JSON
-              extraction of executive summaries, decisions, and action items.
+              MeetMind processes uploaded files. Fast mode starts with Groq Whisper, while
+              speaker detection starts with Deepgram Nova-3. A language model uses the
+              transcript to draft notes for review.
             </p>
             <p className="text-base leading-relaxed">
-              On the infrastructure side, MeetMind AI uses Next.js App Router
-              for server-rendered performance, FastAPI for audio processing and
-              immediate post-transcription file cleanup, Supabase PostgreSQL
-              with strict Row-Level Security (RLS), and Razorpay for simple
-              one-time upgrades.
+              The site uses Next.js for the interface, FastAPI for processing, Supabase
+              for sign-in and saved meetings, and Razorpay for one-time upgrades.
             </p>
 
             <h2 className="text-2xl font-bold text-foreground tracking-tight pt-4">
               Editorial Standards &amp; Authorship
             </h2>
             <p className="text-base leading-relaxed">
-              As the sole developer and maintainer of MeetMind AI, Abhishek
-              authors and reviews the product documentation, help guides, and
-              engineering blog posts published on this site. Every technical
-              explanation, benchmark note, and privacy disclosure is verified
-              directly against the live codebase and updated whenever pipeline
-              models, limits, or security controls change.
+              Abhishek is responsible for the blog and product guides. The editorial
+              policy explains the use of AI assistance, fictional examples and technical
+              checks.
             </p>
             <p className="text-base leading-relaxed">
               Questions, technical corrections, or collaboration inquiries can

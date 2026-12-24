@@ -1,12 +1,12 @@
 ---
-title: "How MeetMind AI Works: From Raw Audio to Actionable Intelligence"
-seoTitle: "How MeetMind AI Works — Architecture, Pipeline & Privacy (2026)"
-description: "A transparent look at the engineering pipeline behind MeetMind AI — from audio compression and Whisper transcription to LLM extraction and privacy-first architecture."
-seoDescription: "Learn exactly how MeetMind AI converts raw meeting recordings into structured summaries, action items, and decisions using Whisper, Llama 3.3, and a privacy-first architecture."
+title: "How MeetMind AI turns an uploaded recording into meeting notes"
+seoTitle: "How MeetMind AI processes meeting recordings"
+description: "Follow a recording from upload to export, including when MeetMind converts audio, how speaker detection works and which details reach the summary."
+seoDescription: "Follow a recording from upload to export, including when MeetMind converts audio, how speaker detection works and which details reach the summary."
 slug: "how-meetmind-ai-works"
 author: "Abhishek"
 publishedAt: "2026-07-15T00:00:00Z"
-updatedAt: "2026-07-15T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 tags: ["Product", "Architecture", "AI Models", "Privacy"]
 category: "Technology"
 coverImage: "/images/blog/how-meetmind-ai-works.webp"
@@ -16,187 +16,58 @@ draft: false
 canonical: ""
 ---
 
-Most AI meeting tools won't tell you what happens to your audio after you click "Upload." We will.
+A short MP4 can take a different route through MeetMind than a long MP3. And two people can upload the same recording, pick different transcription modes and get different information about who spoke. Here’s what those choices change.
 
-MeetMind AI is not a thin wrapper around a single API. It is a multi-stage processing pipeline that compresses your audio, transcribes it with a production-grade ASR engine, routes the transcript through a large language model for structured extraction, and stores the results in a privacy-first database — all without a single bot joining your call.
+## Before you upload
 
-This article is a transparent technical walkthrough of every step. If you've read our deep dive on [how AI [meeting summaries](/blog/how-meetmind-ai-works) work under the hood](/blog/how-meetmind-ai-works), consider this the MeetMind-specific companion piece. We're going to show you the exact architecture, explain the engineering trade-offs we made, and be honest about the limitations.
+MeetMind works with a file you already have. Record the call separately with permission, or ask the organizer for an approved copy. The app doesn’t attend the meeting or listen to your microphone.
 
-## The Core Design Decision: No Bots
+The upload form asks you to choose a transcription mode and an output language. If you need to check who made a commitment, choose **Speaker detection + transcription and AI insights**. If you’re transcribing your own voice memo, **Fast transcription and AI insights** is a reasonable starting point.
 
-Before diving into the pipeline, it's worth understanding the foundational architectural choice that differentiates MeetMind AI from almost every competitor on the market.
+The server checks your account’s meeting allowance, file extension and file size. It accepts MP3, WAV, M4A, MP4, WebM, MOV and AVI. The displayed 100 MB limit corresponds to 104,857,600 bytes in the upload handler. Files over that limit are rejected before audio conversion.
 
-We do not inject a bot into your live meetings.
+## Which file goes to the transcription provider?
 
-![MeetMind AI Processing Flow Architecture](/images/blog/architecture.svg)
+The backend writes the upload to a temporary file. It then checks the extension and size again for a different reason. It needs to decide whether to try converting the recording.
 
-If you've used tools like Fireflies or Otter, you know the drill. A "participant" with a generic avatar silently joins your Zoom call. Your client sees it in the participant list. Your team lead has to awkwardly explain it. On sensitive calls — legal strategy sessions, healthcare discussions, executive compensation reviews — that visible bot is a non-starter.
+| Example input | Normal processing path |
+| --- | --- |
+| 12 MiB M4A | Send the original file |
+| 12 MiB MP4 | Send the original file, which may include video |
+| 12 MiB MOV | Try extracting a mono MP3 |
+| 24 MiB WAV | Try extracting a mono MP3 |
+| 60 MiB MP3 | Try compressing it again |
 
-MeetMind AI works asynchronously. You record your meeting natively using Zoom, Google Meet, Microsoft Teams, or any other platform. Then you upload the audio or video file. That's it.
+MiB means 1,048,576 bytes. The bypass uses a strict “under 24 MiB” check. When conversion runs, FFmpeg targets a bitrate of 16 kbps. If the conversion fails, the service tries the original file. For sensitive video, [prepare an audio-only copy](/blog/audio-preprocessing-speech-to-text) before uploading.
 
-This design choice has a profound engineering consequence: because we are not constrained by live-call latency, we can run a significantly heavier and more accurate processing pipeline than any tool that needs to keep pace with a real-time audio stream. We don't have to cut corners on model size or skip chunking steps to avoid lag.
+## How the two modes differ
 
-## Step 1: Audio Compression
+Fast mode first requests Whisper Large v3 Turbo through Groq. The app uses timed text segments from that response. Speaker detection first requests Nova-3 through Deepgram and groups adjacent words with the same speaker label into turns.
 
-The moment your file hits our backend, it enters the first optimization gate.
+If the first request fails, the backend tries the other service. A meeting can therefore finish without the speaker labels you expected. Even when the labels appear, “Speaker 2” only identifies a voice within that recording. [Check the turn against the audio](/blog/multi-speaker-diarization-challenges-solutions) before assigning a name.
 
-Meeting recordings are large. A 60-minute Zoom recording exported as `.m4a` can easily hit 40–80 MB. A `.wav` file from a professional recording setup can exceed 200 MB. Pushing that raw bulk directly to a transcription API is wasteful, slow, and expensive.
+## What the summary can miss
 
-Our backend immediately compresses the uploaded file using FFmpeg. We extract only the audio track (discarding the video), downsample to mono, and compress to 16 kbps MP3. This reduces a typical one-hour recording from 60 MB down to roughly 7 MB — a reduction of nearly 90% — while preserving all speech-relevant frequencies.
+The summarizer receives the transcript text. The separate list of timed speaker turns stays outside that request. This distinction matters when a conversation goes like this.
 
-Why does this matter? Transcription APIs charge by file size or audio duration. Faster uploads mean lower latency for the user. And critically, the Groq Whisper API enforces a 25 MB file limit. Our 16 kbps compression allows us to fit approximately 3.5 hours of meeting audio under that ceiling, which covers virtually every real-world use case.
+> Priya, could you check the invoice?
+>
+> I can do that.
+>
+> Thanks, Leo. Priya, could you handle the receipt instead?
 
-### What We Accept
+A reader who stops at the first line might give Priya both tasks. Check the reply and the correction before copying either assignment into a tracker.
 
-We support the file formats that teams actually use:
+The server asks a language model for a title, summary, decisions, tasks and commitments. It uses a configured Groq or NVIDIA service, with model choices that can vary by deployment. Your language selection guides the generated notes. The transcript remains a separate field.
 
-| Format | Typical Source |
-| :--- | :--- |
-| `.mp3` | Exported recordings, podcast-style calls |
-| `.m4a` | Zoom native exports, iPhone recordings |
-| `.wav` | Professional audio setups, lossless captures |
-| `.mp4` | Screen recordings, Teams exports |
-| `.webm` | Google Meet browser recordings |
-| `.mov` | QuickTime, macOS screen recordings |
-| `.avi` | Legacy video conference exports |
+## When the upload result looks incomplete
 
-The hard upload limit is **100 MB**. Files are streamed to disk in 1 MB chunks to prevent memory exhaustion on our processing servers — we never load the entire file into RAM at once.
+If speaker labels are missing, reopen the saved meeting from History and turn on timestamps. The initial upload response leaves out the speaker field. The saved meeting can still contain the original labels if the transcription provider supplied them.
 
-## Step 2: Transcription via Whisper
+If an upload ends with an error, check History before submitting the file again. The server saves the meeting before it prepares the final response. A mismatch in the format of the extracted decisions or tasks can interrupt that last step. Check the saved notes for gaps before sharing them.
 
-Once compressed, the audio is sent to OpenAI's Whisper Large v3 model, hosted on Groq's inference infrastructure.
+## What stays after processing?
 
-Why Groq? Because Groq's LPU (Language Processing Unit) hardware delivers Whisper transcription in under one second for most files. A standard GPU-based deployment of Whisper Large would take 2–5 minutes for a 60-minute recording. Groq does it in roughly 800 milliseconds. That difference is not a minor optimization; it is the reason our users see results in seconds instead of minutes.
+MeetMind stores meeting text, segments and derived records in Supabase so you can return to them. The backend attempts to remove temporary media files during cleanup. That local cleanup says nothing about how long an outside service holds data. See the [privacy policy](/legal/privacy) before uploading confidential material.
 
-### What Whisper Returns
-
-The Whisper model doesn't just return a flat string of text. It returns structured `verbose_json` output containing:
-
-- **Full transcript text** — the complete, concatenated transcription.
-- **Timestamped segments** — each segment includes a `start` time, `end` time, and the corresponding text. This is what powers the segment-by-segment view in your dashboard.
-- **Detected language code** — Whisper automatically identifies the spoken language (English, Hindi, Telugu, Spanish, French, and 15+ others). This code drives our downstream translation and output-language routing.
-
-### Automatic Language Detection
-
-MeetMind AI supports 20 languages natively. When Whisper detects the spoken language, we map it to a human-readable label and pass it to the summarization stage. If a user uploads a meeting conducted in Telugu, the system detects `te`, maps it to "Telugu," and instructs the LLM to generate the summary in Telugu — unless the user explicitly requested English output.
-
-This means a team in Hyderabad can record a meeting in Telugu, upload it, and receive a structured English summary with action items. No manual configuration required.
-
-## Step 3: Structured Extraction via LLM
-
-Raw transcription is a commodity. The value is in extraction.
-
-A 10,000-word transcript is not useful if the user has to read all of it to find the three decisions that were made. This is where the Large Language Model takes over.
-
-We route the transcript to **Llama 3.3 70B** — a 70-billion parameter model — running on Groq's inference platform. The model receives a carefully engineered system prompt that forces it to return a strictly structured JSON object containing exactly eight fields:
-
-| Field | Description |
-| :--- | :--- |
-| `title` | A short, smart title for the meeting |
-| `executiveSummary` | A 2–3 sentence summary of the discussion |
-| `tags` | 2–4 topic tags |
-| `sentiment` | Positive, Neutral, or Negative |
-| `priority` | High, Medium, or Low |
-| `decisions` | Key decisions made during the meeting |
-| `actionItems` | Tasks assigned to specific people |
-| `nextSteps` | Follow-up actions discussed |
-
-### Why Structured JSON Matters
-
-Most AI tools generate a paragraph of prose. Prose is nice for reading. It's useless for automation.
-
-Because MeetMind AI outputs machine-readable structured data, every field can be independently consumed by downstream systems. Your action items are prepared as structured Markdown and checklist exports compatible with Jira and Linear. Your decisions can be logged in Notion. Your executive summary can be easily shared to Slack channels. The structured format is what makes MeetMind AI a workflow integration, not just a note-taking app.
-
-### Prompt Engineering: Forcing Accountability
-
-Our production prompt explicitly forbids passive voice and vague language. If a developer says during a standup, "Someone should probably look at the staging deployment," a naive summarizer would output exactly that — a vague observation. Our prompt forces the LLM to bind every commitment to a speaker and extract a concrete deadline if one was mentioned.
-
-We also enforce output-language control at the prompt level. If the user requests their summary in Hindi but the meeting was conducted in English, the prompt instructs the LLM to translate the structured output while preserving technical terminology, proper names, and action item specificity.
-
-## Step 4: Storage and Row-Level Security
-
-Once the LLM returns the structured extraction, our backend persists everything to a PostgreSQL database managed by Supabase.
-
-A single processing run creates entries across three tables:
-
-1. **`meetings`** — The core record: title, transcript, segments, executive summary, sentiment, priority, tags, detected language, duration, and word count.
-2. **`action_items`** — Each action item is stored as a separate row linked to the meeting, with its own status field (`pending`, `in_progress`, `done`).
-3. **`decisions`** — Each decision is stored as a separate row linked to the meeting.
-
-### Why This Architecture Matters for Privacy
-
-Every query to MeetMind AI's database is scoped by Row-Level Security (RLS). This means that even if our backend code contained a bug that accidentally queried all meetings, the database itself would refuse to return data belonging to another user. Security is enforced at the database layer, not just the application layer.
-
-Your meeting data is never shared across accounts. There is no global search index. There is no recommendation engine training on your transcripts. Your audio file is processed, the structured data is stored under your user ID, and the temporary audio file is aggressively deleted from the server immediately after processing.
-
-## Step 5: The Conversational Layer
-
-After processing, your meeting isn't a static document. It becomes an interactive knowledge base.
-
-MeetMind AI includes a chat interface where you can ask natural-language questions about any processed meeting. "What was the budget number Sarah mentioned?" "Who committed to the API migration?" "What was the overall sentiment of the client call?"
-
-Under the hood, the chat system uses the same Llama 3.3 70B model. We feed it the full transcript and the structured summary as context, along with a strict system prompt that prevents hallucination:
-
-- The model is instructed to answer **only** using the provided transcript and summary.
-- If the answer is not present in the data, it must respond with: *"I couldn't find that information in the meeting."*
-- It never invents facts, never speculates, and never outputs raw JSON to the user.
-
-This makes the chat interface safe for enterprise use. You can trust it to find information that exists, and you can trust it to admit when information doesn't exist.
-
-## The Translation Pipeline
-
-MeetMind AI supports real-time transcript translation across all 20 supported languages.
-
-When a user requests a translation, the transcript is sent to the LLM with a translation-specific system prompt that preserves meaning, speaker context, technical terminology, and proper names. It translates the content — it does not summarize it. The full fidelity of the original conversation is maintained in the target language.
-
-This is particularly valuable for multinational teams. A product manager in Berlin can upload a German-language user interview and instantly share a faithful English translation with their engineering team in Bangalore.
-
-## Rate Limiting and Fair Usage
-
-Every endpoint in MeetMind AI is rate-limited to prevent abuse and ensure consistent performance for all users:
-
-| Endpoint | Limit |
-| :--- | :--- |
-| Meeting processing | 5 requests per minute |
-| Chat questions | 30 requests per minute |
-| Payment operations | 5 requests per minute |
-
-These limits are generous enough for any reasonable workflow but strict enough to prevent a runaway script from monopolizing backend resources.
-
-## What We Don't Do
-
-Transparency requires being explicit about what we don't offer:
-
-- **No live bot.** We do not join your calls in real-time. You must upload a recording.
-- **No speaker diarization (yet).** Our current pipeline does not identify individual speakers by name within the transcript. We process the audio as a single stream. This is a known limitation, and it is on our roadmap. For a deeper discussion of why diarization is hard, see our [technical deep dive](/blog/how-meetmind-ai-works#the-hardest-problem-in-audio-speaker-diarization).
-- **No video analysis.** We extract the audio track and discard the video. We do not perform visual sentiment analysis or facial recognition.
-- **No on-device processing.** All processing happens on our cloud infrastructure. We do not offer an on-premise deployment option at this time.
-
-Being honest about these limitations matters. If your primary requirement is real-time, in-call transcription with a visible bot, other tools on the market may be a better fit. MeetMind AI is purpose-built for teams that prioritize privacy, extraction accuracy, and post-meeting workflow integration over live automation.
-
-## Frequently Asked Questions
-
-### How long does processing take?
-
-For a typical 60-minute meeting, end-to-end processing — compression, transcription, and LLM extraction — takes approximately **15–30 seconds**. The Groq-hosted Whisper model handles transcription in under a second; the majority of the remaining time is spent on audio compression and LLM inference.
-
-### Is my audio stored permanently?
-
-No. Your uploaded audio file is written to a temporary location on our processing server solely for transcription, and the temporary file is deleted immediately after processing. We do not store raw audio files permanently—only the generated transcript and structured insights are saved to your account until you choose to delete them.
-
-### What model do you use for summaries?
-
-We use **Llama 3.3 70B Versatile**, a 70-billion parameter open-weight model hosted on Groq's LPU inference platform. It is accessed via a secure enterprise API, meaning your transcript data is not used to train the model.
-
-### Can I use MeetMind AI for meetings in languages other than English?
-
-Yes. We support **20 languages** including Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Urdu, Spanish, French, German, Portuguese, Italian, Dutch, Japanese, Korean, and Chinese. Whisper automatically detects the spoken language, and the summary is generated in the detected language unless you specify a different output language.
-
-### Is there a file size limit?
-
-Yes. The maximum upload size is **100 MB**. With our internal compression, this comfortably covers recordings of up to 3.5 hours.
-
-## Built for Privacy and Performance
-
-Our architecture reflects our core philosophy: your meeting data belongs to you. By utilizing isolated transcription models and enterprise-grade LLMs, we deliver powerful insights without compromising your organization's security.
-
+For a short update, use the summary copy control. Both the plain-text and Markdown downloads include the transcript. Open the file before you share it, especially if the meeting continued after the main agenda ended.

@@ -24,7 +24,7 @@ const HeroSection = function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 animate-fade-in-up animation-delay-200">
-          Upload recordings and instantly generate transcripts, summaries, action items, decisions, risks, and follow-ups.
+          Upload a recording to get a transcript, review decisions and check who agreed to each task.
         </p>
 
         <div className="flex justify-center animate-fade-in-up animation-delay-300">

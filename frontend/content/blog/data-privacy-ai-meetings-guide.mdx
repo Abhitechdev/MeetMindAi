@@ -1,12 +1,12 @@
 ---
-title: "Data Privacy in AI Meetings: What You Need to Know"
-seoTitle: "Data Privacy & Security in AI Meeting Assistants"
-description: "A comprehensive guide to data privacy, GDPR compliance, and security considerations when using AI meeting assistants and transcription tools for your business."
-seoDescription: "Learn how to protect your sensitive business data when using AI meeting assistants. A guide to GDPR, SOC2, and data privacy in automated transcription."
+title: "Where do your meeting notes go after you delete the recording?"
+seoTitle: "AI meeting data retention and deletion checklist"
+description: "Trace the original file, temporary copies, saved transcript, exports and shared excerpts so you know what to check when someone asks for deletion."
+seoDescription: "Trace the original file, temporary copies, saved transcript, exports and shared excerpts so you know what to check when someone asks for deletion."
 slug: "data-privacy-ai-meetings-guide"
 author: "Abhishek"
 publishedAt: "2026-10-05T10:00:00Z"
-updatedAt: "2026-10-05T10:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 tags: ["Data Privacy", "Security", "Compliance", "Enterprise"]
 category: "Security"
 coverImage: "/images/blog/data-privacy-ai.jpg"
@@ -16,37 +16,41 @@ draft: false
 canonical: ""
 ---
 
-As AI meeting assistants become standard issue for modern teams, a critical conversation is happening in IT departments around the globe: **what happens to the data?**
+A colleague asks you to remove their phone number from last week’s meeting notes. You delete the recording from your laptop. Then you remember that the team has a Markdown copy in a shared folder.
 
-Transcribing a meeting means turning spoken words—which often include proprietary business strategies, financial figures, or sensitive HR discussions—into highly searchable text documents. If you aren't paying attention to how your AI meeting tool handles that data, you are exposing your company to significant risk.
+The number may be in several places. Start by working out which copies actually exist.
 
-Here is a straightforward guide to understanding data privacy in the age of AI meetings.
+## Make a list while you still remember the meeting
 
-## The Problem with "Free" AI Tools
+For a call recorded in a conferencing app and later uploaded to MeetMind, use this as a starting point. Cross out the rows that don’t apply. Add an owner and a review date to each remaining row.
 
-We all know the old adage: if you aren't paying for the product, you are the product. 
+| Copy | Who to ask | What to check |
+| --- | --- | --- |
+| Original recording | Organizer | Local downloads, cloud recording library and any shared link |
+| Upload and converted audio | Application operator | Temporary file handling, including failed processing jobs |
+| Processing requests | Service operator | Which outside providers received media or text and what terms apply |
+| Saved notes | Meeting account holder | Transcript, timed segments, summary, decisions and action items |
+| Downloaded notes | Person who exported them | Local files, synchronized folders and attachments |
+| Copied excerpts | People who shared them | Messages, issue descriptions and customer records |
 
-Many consumer-grade AI transcription tools offer free tiers by subsidizing their costs with your data. They use your meeting transcripts to train their foundational language models. While these companies often claim the data is "anonymized," the risk of a model regurgitating sensitive information is non-zero. 
+Keep this list free of the sensitive detail itself. “Contact detail in the opening introductions” is usually enough to help a reviewer find the passage.
 
-For businesses, this is a massive compliance red flag. You cannot discuss confidential client information on a platform that might use that data to train a public AI model.
+## What cleanup means in MeetMind
 
-## What to Look For in a Secure Provider
+The upload handler writes a temporary file and attempts to remove it when the request finishes. If transcription used a converted file, the transcription service also attempts to remove that working copy. The application separately saves meeting text and related records for later use.
 
-When evaluating an AI meeting assistant for your team, you need to look beyond the flashy UI and examine their security posture. Here are the non-negotiables:
+Deleting a saved meeting sends a request to remove the meeting record. That request has no way to recall a file already attached to a message. Confirm any requirements for related records, service logs and backups with the operator. The [privacy policy](/legal/privacy) describes provider retention separately.
 
-### 1. Zero Data Retention Policies (or Strict Control)
-Does the vendor store your transcripts indefinitely? The best providers offer zero data retention policies, meaning they process the audio, generate the text, send it to your secure database, and instantly delete their copy. If they do store data, you must have granular control over retention schedules and the ability to instantly purge records.
+## Check the export before forwarding it
 
-### 2. No Model Training Clause
-Your contract or Terms of Service must explicitly state that your data (audio, transcripts, and summaries) will **never** be used to train their AI models. Your private conversations should remain private.
+Both MeetMind download formats include the transcript ahead of the executive summary. A recipient looking for five lines of decisions may receive every introduction and aside too.
 
-### 3. Compliance Certifications
-Look for industry-standard certifications. SOC 2 Type II is the baseline for B2B software, proving the vendor has established and follows strict security protocols. If you operate in Europe or handle European data, explicit GDPR compliance features (like data residency in the EU and right-to-be-forgotten workflows) are mandatory. If you are in healthcare, HIPAA compliance is required.
+For the phone number example, search for the person’s name as well as the digits. A transcription engine may spell out part of the number or insert spaces. Read the introduction even if the search returns nothing. Then check whether the detail made its way into a task such as “Call Sam back on the number above.”
 
-## The User's Responsibility
+When the recipient needs only the task, write a short replacement using the approved contact directory. Ask the folder owner to handle the earlier copy under your organization’s retention rules.
 
-Security isn't just the vendor's job. Companies need to establish clear policies for their employees:
-* **Consent:** Always inform participants that a meeting is being recorded and transcribed. Many jurisdictions legally require two-party consent.
-* **Classification:** Define which meetings are too sensitive for *any* cloud transcription (e.g., highly confidential M&A discussions or legal briefings) and mandate local, offline transcription or manual notes for those specific cases.
+## Close the request honestly
 
-AI meeting assistants are incredibly powerful tools that save thousands of hours a year. By choosing a vendor that prioritizes data privacy and establishing smart internal policies, you can enjoy all the productivity benefits without compromising your company's security.
+Record which copies you removed, which owners you contacted and what remains unconfirmed. A useful reply might read “I removed the shared notes and asked the organizer to check the cloud recording. I’ll update you on Friday about the backup policy.”
+
+For the next meeting, [agree on the audience and retention plan in advance](/blog/ai-meeting-assistant-privacy-recording-guide). It’s easier to track one approved copy than to find five attachments later.

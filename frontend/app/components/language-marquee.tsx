@@ -6,7 +6,7 @@ const LANGUAGES = [
   "English", "Spanish", "French", "German", "Portuguese", "Italian",
   "Dutch", "Japanese", "Korean", "Chinese", "Hindi", "Telugu",
   "Tamil", "Kannada", "Malayalam", "Marathi", "Bengali", "Gujarati",
-  "Punjabi", "Urdu", "Arabic", "Russian", "Turkish", "Polish"
+  "Punjabi", "Urdu"
 ];
 
 const LanguageMarquee = React.memo(function LanguageMarquee() {
@@ -17,11 +17,11 @@ const LanguageMarquee = React.memo(function LanguageMarquee() {
         <div className="text-center max-w-xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-card-border bg-surface/40 px-3.5 py-1 text-xs font-medium text-muted mb-3 shadow-xs">
             <Globe className="w-3.5 h-3.5 text-accent-blue" />
-            <span>40+ Languages Supported</span>
+            <span>Automatic language detection</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Multilingual Speech & Summaries</h2>
           <p className="mt-2 text-sm text-muted leading-relaxed">
-            Transcribe and summarize global meetings with automated language detection and translation fidelity.
+            Choose English or the detected language for your summary. If the language code is unrecognized, the app uses English.
           </p>
         </div>
 

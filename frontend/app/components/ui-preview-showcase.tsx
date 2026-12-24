@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, MessageSquare, FileText, CheckSquare, Layers, Clock } from "lucide-react";
+import { CheckCircle2, MessageSquare, FileText, CheckSquare, Clock } from "lucide-react";
 
 export default function UIPreviewShowcase() {
   const [activeTab, setActiveTab] = useState<"summary" | "transcript" | "decisions" | "actions" | "chat">("summary");
@@ -16,7 +16,7 @@ export default function UIPreviewShowcase() {
             <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
             <div className="w-3 h-3 rounded-full bg-green-500/80" />
           </div>
-          <span className="text-xs font-mono text-muted/70 ml-2">MeetMind AI — Production Meeting Dashboard</span>
+          <span className="text-xs font-mono text-muted/70 ml-2">MeetMind AI — Sample meeting</span>
         </div>
         <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[11px] font-medium text-purple-300">
           <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse" />
@@ -89,11 +89,11 @@ export default function UIPreviewShowcase() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           <div className="p-3 rounded-xl bg-surface border border-card-border">
             <span className="text-[11px] text-muted block mb-1">Duration</span>
-            <span className="text-base font-bold text-foreground">12m 45s</span>
+            <span className="text-base font-bold text-foreground">1m 03s</span>
           </div>
           <div className="p-3 rounded-xl bg-surface border border-card-border">
-            <span className="text-[11px] text-muted block mb-1">Total Words</span>
-            <span className="text-base font-bold text-foreground">1,842</span>
+            <span className="text-[11px] text-muted block mb-1">Decisions</span>
+            <span className="text-base font-bold text-foreground">3</span>
           </div>
           <div className="p-3 rounded-xl bg-surface border border-card-border">
             <span className="text-[11px] text-muted block mb-1">Action Items</span>
@@ -111,7 +111,7 @@ export default function UIPreviewShowcase() {
             <div className="p-4 rounded-xl bg-surface border border-card-border">
               <h4 className="text-xs font-semibold text-purple-400 uppercase tracking-wider mb-2">Executive Summary</h4>
               <p className="text-sm text-foreground/90 leading-relaxed">
-                The engineering team aligned on the GPU-accelerated Whisper transcription pipeline, establishing a 100MB file ceiling for MP3, WAV, M4A, MP4, WEBM, MOV, and AVI formats. Meeting outputs standardize on client-side Markdown and text exports with strict Supabase row-level security.
+                The team discussed upload limits, supported formats and which details to include in the help guide. They agreed to keep the 100 MB limit.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-surface/50 border border-card-border">
@@ -128,9 +128,9 @@ export default function UIPreviewShowcase() {
         {activeTab === "decisions" && (
           <div className="space-y-3 animate-in fade-in duration-200">
             {[
-              "Cap client-side audio/video uploads at 100MB to preserve memory headroom on compute nodes.",
-              "Enable direct export in both Markdown (.md) and plain text (.txt) without external API dependencies.",
-              "Enforce row-level security on all database queries so audio metadata is strictly isolated by authenticated user ID."
+              "Keep the 100 MB file limit.",
+              "List the supported formats in the help guide.",
+              "Show how to download notes in Markdown or plain text."
             ].map((d, i) => (
               <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-surface border border-card-border">
                 <span className="h-5 w-5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
@@ -145,9 +145,9 @@ export default function UIPreviewShowcase() {
         {activeTab === "actions" && (
           <div className="space-y-3 animate-in fade-in duration-200">
             {[
-              { task: "Sarah to profile GPU memory consumption during peak audio ingestion batches.", owner: "Sarah" },
-              { task: "Abhishek to update Help Center documentation with supported codecs and audio compression benchmarks.", owner: "Abhishek" },
-              { task: "DevOps to verify RLS policy coverage across production Supabase tables.", owner: "DevOps" }
+              { task: "Check the sample file sizes.", owner: "Sarah" },
+              { task: "Update the format list in the help guide.", owner: "Abhishek" },
+              { task: "Add download instructions.", owner: "Abhishek" }
             ].map((a, i) => (
               <div key={i} className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-surface border border-card-border">
                 <div className="flex items-start gap-3">
@@ -170,7 +170,7 @@ export default function UIPreviewShowcase() {
             </div>
             <div className="p-3 rounded-lg bg-surface/50 border border-card-border">
               <span className="text-accent font-semibold">[00:00:18] Sarah:</span>
-              <span className="text-muted ml-2">The GPU transcription worker achieves sub-minute transcription for typical hour-long files. I recommend keeping client uploads capped at 100MB to avoid memory overhead.</span>
+              <span className="text-muted ml-2">I’ll check the sample file sizes. I suggest keeping uploads capped at 100 MB.</span>
             </div>
             <div className="p-3 rounded-lg bg-surface/50 border border-card-border">
               <span className="text-accent font-semibold">[00:00:32] Abhishek:</span>
@@ -178,7 +178,11 @@ export default function UIPreviewShowcase() {
             </div>
             <div className="p-3 rounded-lg bg-surface/50 border border-card-border">
               <span className="text-accent font-semibold">[00:00:41] Sarah:</span>
-              <span className="text-muted ml-2">MP3, WAV, M4A, MP4, WEBM, MOV, and AVI are all tested and supported.</span>
+              <span className="text-muted ml-2">The uploader accepts MP3, WAV, M4A, MP4, WEBM, MOV and AVI.</span>
+            </div>
+            <div className="p-3 rounded-lg bg-surface/50 border border-card-border">
+              <span className="text-accent font-semibold">[00:00:54] Abhishek:</span>
+              <span className="text-muted ml-2">I’ll list those formats in the help guide and add instructions for Markdown and plain-text downloads.</span>
             </div>
           </div>
         )}

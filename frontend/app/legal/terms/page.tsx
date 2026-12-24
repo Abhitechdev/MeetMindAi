@@ -17,7 +17,7 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: 04 July 2026 &middot; Last Updated: 04 July 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
         </p>
       </header>
 
@@ -98,17 +98,15 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-4">
-            5. Subscriptions and Payments
+            5. Plans and Payments
           </h2>
           <p className="mb-3">
-            MeetMind AI offers a free tier with limited usage and paid
-            subscription plans with higher limits. Payments are processed
-            through Razorpay.
+            MeetMind AI offers a free plan and a one-time Pro upgrade with a higher
+            meeting limit. Razorpay processes the payment.
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              Subscription fees are charged as described at the time of
-              purchase.
+              The upgrade price is shown at checkout. Pro does not renew automatically.
             </li>
             <li>
               Refund requests are handled on a case-by-case basis. Contact us
@@ -130,8 +128,9 @@ export default function TermsOfServicePage() {
             content.
           </p>
           <p>
-            The MeetMind AI application, including its design, code, branding,
-            and AI models, remains the intellectual property of MeetMind AI.
+            MeetMind AI retains its rights in the application, including its original
+            design, code and branding. Third-party services and models remain subject to
+            their respective terms.
             You may not copy, modify, distribute, or reverse engineer any part
             of the application.
           </p>

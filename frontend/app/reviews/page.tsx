@@ -5,9 +5,9 @@ import { ReviewForm } from "./review-form";
 import { ReviewsList } from "./reviews-list";
 
 export const metadata: Metadata = {
-  title: "Early User Feedback & Reviews | MeetMind AI",
+  title: "User feedback and reviews | MeetMind AI",
   description:
-    "Read transparent early user feedback, learn how MeetMind AI moderates authentic reviews, and share your experience testing our AI meeting assistant.",
+    "Share your experience with MeetMind AI, learn how reviews are moderated and see published feedback.",
   alternates: {
     canonical: "/reviews",
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function ReviewsPage() {
   const supabase = await createClient();
 
-  const { data: reviews } = await supabase
+  const { data: reviews, error } = await supabase
     .from("reviews")
     .select("id, name, rating, title, review, role, avatar_url, verified_user, created_at")
     .eq("status", "approved")
@@ -47,13 +47,12 @@ export default async function ReviewsPage() {
     <div className="flex-1 py-16 lg:py-24 max-w-7xl mx-auto px-6 w-full">
       <div className="mb-16 text-center max-w-3xl mx-auto">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-6">
-          Early User Feedback &amp; Reviews
+          MeetMind AI feedback and reviews
         </h1>
         <p className="text-lg text-muted leading-relaxed">
-          MeetMind AI collects genuine, unedited feedback from engineers,
-          academic researchers, students, and product leads testing our Whisper
-          transcription and Llama 3.3 summarization pipeline. We never publish
-          synthetic testimonials or paid placements.
+          What went well, and what did you have to correct? Tell us which recording format
+          or transcription mode you tried. Leave out private quotes, customer names and
+          details from your meetings.
         </p>
       </div>
 
@@ -61,48 +60,54 @@ export default async function ReviewsPage() {
         <div className="lg:col-span-4 lg:col-start-1">
           <div className="bg-surface/30 border border-card-border rounded-2xl p-6 sm:p-8 sticky top-24">
             <h2 className="text-2xl font-bold text-foreground mb-6">
-              Review Summary
+              {totalReviews ? "Review summary" : "Writing a helpful review"}
             </h2>
-
-            <div className="flex items-end gap-4 mb-8">
-              <div className="text-5xl font-bold text-foreground">
-                {averageRating}
-              </div>
-              <div className="pb-1">
-                <div className="text-sm text-muted font-medium mb-1">
-                  {totalReviews > 0 ? "out of 5" : "No ratings yet"}
-                </div>
-                <div className="text-xs text-muted/80">
-                  {totalReviews > 0
-                    ? `Based on ${totalReviews} approved reviews`
-                    : "Awaiting first user review"}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {[5, 4, 3, 2, 1].map((star) => {
-                const count = distribution[star as keyof typeof distribution];
-                const percentage =
-                  totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
-                return (
-                  <div key={star} className="flex items-center gap-3">
-                    <div className="w-12 text-sm font-medium text-foreground text-right">
-                      {star} star
+            {totalReviews === 0 ? (
+              <p className="text-sm leading-relaxed text-muted">
+                Describe one task you tried, the result you expected and what happened.
+                For example, did you have to correct a speaker label or a deadline?
+                Your rating and review can appear here after moderation.
+              </p>
+            ) : (
+              <>
+                <div className="flex items-end gap-4 mb-8">
+                  <div className="text-5xl font-bold text-foreground">
+                    {averageRating}
+                  </div>
+                  <div className="pb-1">
+                    <div className="text-sm text-muted font-medium mb-1">
+                      out of 5
                     </div>
-                    <div className="flex-1 h-2.5 rounded-full bg-background border border-card-border overflow-hidden">
-                      <div
-                        className="h-full bg-accent transition-all duration-500 rounded-full"
-                        style={{ width: `${percentage}%` }}
-                      />
-                    </div>
-                    <div className="w-10 text-xs text-muted text-right">
-                      {percentage}%
+                    <div className="text-xs text-muted/80">
+                      Based on {totalReviews} approved {totalReviews === 1 ? "review" : "reviews"}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+
+                <div className="space-y-3">
+                  {[5, 4, 3, 2, 1].map((star) => {
+                    const count = distribution[star as keyof typeof distribution];
+                    const percentage = Math.round((count / totalReviews) * 100);
+                    return (
+                      <div key={star} className="flex items-center gap-3">
+                        <div className="w-12 text-sm font-medium text-foreground text-right">
+                          {star} star
+                        </div>
+                        <div className="flex-1 h-2.5 rounded-full bg-background border border-card-border overflow-hidden">
+                          <div
+                            className="h-full bg-accent transition-all duration-500 rounded-full"
+                            style={{ width: `${percentage}%` }}
+                          />
+                        </div>
+                        <div className="w-10 text-xs text-muted text-right">
+                          {percentage}%
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
           </div>
         </div>
 
@@ -115,13 +120,17 @@ export default async function ReviewsPage() {
         <h2 className="text-3xl font-bold text-foreground mb-10 text-center">
           User Experiences
         </h2>
-        <ReviewsList initialReviews={validReviews} />
+        {error ? (
+          <p className="text-center text-muted">Reviews are temporarily unavailable.</p>
+        ) : (
+          <ReviewsList initialReviews={validReviews} />
+        )}
       </div>
 
       {/* Review Moderation & Transparency Policy */}
       <section className="border-t border-card-border pt-16 max-w-4xl mx-auto">
         <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
-          How MeetMind AI Collects &amp; Verifies Feedback
+          How review moderation works
         </h2>
         <div className="grid md:grid-cols-3 gap-6 text-sm text-muted leading-relaxed">
           <div className="rounded-2xl border border-card-border bg-surface/40 p-6">
@@ -129,10 +138,9 @@ export default async function ReviewsPage() {
               1. Spam &amp; Honeypot Filtering
             </h3>
             <p>
-              All submitted reviews pass server-side validation, length checks,
-              and rate limiting (one submission per browser session every 15
-              minutes) to prevent automated spam while keeping feedback open to
-              real testers.
+              The form checks your rating, email and review length. Reviews can contain 10
+              to 2,000 characters. A browser cookie limits submissions to one every 15
+              minutes.
             </p>
           </div>
           <div className="rounded-2xl border border-card-border bg-surface/40 p-6">
@@ -140,10 +148,9 @@ export default async function ReviewsPage() {
               2. Honest Moderation Standards
             </h3>
             <p>
-              Reviews enter a pending queue solely to filter abusive language,
-              malicious links, or duplicate spam. Constructive criticism—such as
-              notes on speaker diarization accuracy or upload size limits—is
-              published alongside positive reviews.
+              Submitted reviews start as pending. Only approved reviews appear on this
+              page and count toward the displayed rating. We welcome feedback on problems
+              as well as features that worked for you.
             </p>
           </div>
           <div className="rounded-2xl border border-card-border bg-surface/40 p-6">
@@ -151,9 +158,9 @@ export default async function ReviewsPage() {
               3. Privacy of Reviewer Details
             </h3>
             <p>
-              Your email address is stored separately from public review tables
-              and is never displayed publicly. If you check the follow-up box,
-              founder Abhishek may reach out to resolve reported bugs. See our{" "}
+              The form stores your email and follow-up preference separately
+              from your public review. Please keep contact details out of
+              your review text. Read our{" "}
               <Link
                 href="/editorial-policy"
                 className="text-accent-blue underline hover:text-foreground"

@@ -39,7 +39,7 @@ const integrations = [
   {
     name: "Google Meet",
     description:
-      "Process Google Meet recording files (.mp4, .webm) downloaded from Google Drive to extract speaker-attributed transcripts and decisions.",
+      "Download a recording you can share, upload it and choose speaker detection if you need numbered speaker labels.",
     status: "File Import",
     icon: Video,
     color: "text-emerald-400 bg-emerald-500/10",
@@ -71,7 +71,7 @@ const integrations = [
   {
     name: "Jira & Linear",
     description:
-      "Use extracted action items with owner context and priority levels to quickly populate sprint tickets and follow-up checklists.",
+      "Check the owner and scope of a task before copying it into a Jira or Linear issue.",
     status: "Checklist Export",
     icon: CheckSquare,
     color: "text-cyan-400 bg-cyan-500/10",
@@ -81,15 +81,15 @@ const integrations = [
 const workflows = [
   {
     title: "1. Bot-Free Video Conferencing Import (Zoom, Meet, Teams)",
-    body: "Unlike meeting bots that join calls as uninvited participants and trigger compliance warnings, MeetMind AI processes recordings asynchronously after your call ends. Download your local MP4, M4A, WAV, or WEBM file from Zoom, Google Drive, or Microsoft Teams and drop it into the uploader. For multi-speaker calls, toggle Speaker Detection Mode so Deepgram Nova-3 separates individual participants before summarization.",
+    body: "Save a recording you have permission to process and upload the file after the call. MeetMind does not join your meeting or connect to your calendar. Speaker detection requests numbered labels that you can check in the saved transcript.",
   },
   {
-    title: "2. Markdown (.md) & Plain Text (.txt) Documentation Sync",
-    body: "Every processed meeting generates a structured Markdown document containing the meeting title, executive summary, timestamped transcript segments, decision log, and action-item checklist. Exporting as .md lets you drag or paste notes directly into Notion, Obsidian, GitHub Issues, or Confluence while preserving heading hierarchy and task checkboxes.",
+    title: "2. Download Markdown (.md) or plain text (.txt)",
+    body: "Both downloads contain the transcript, summary, decisions, action items and next steps. Markdown adds headings and task checkboxes. The transcript in the download is plain text, so check timestamps and speaker labels in the meeting view.",
   },
   {
     title: "3. Post-Meeting Distribution to Slack, Jira & Linear",
-    body: "Once Llama 3.3 70B completes extraction, each action item is persisted as an independent task row with pending or completed status inside your workspace. Engineering and product leads can copy concise decision summaries straight into Slack threads or turn extracted tasks into Jira and Linear tickets without re-watching the recording.",
+    body: "Copy a reviewed summary into Slack or create a ticket yourself from an action item. Check who accepted the work before assigning it. MeetMind does not automatically sync these tools or publish your notes.",
   },
 ];
 
@@ -125,9 +125,9 @@ export default function IntegrationsPage() {
             Works Alongside Your Existing Tools
           </h1>
           <p className="text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Import audio or video recordings from any conferencing platform and
-            export structured Markdown summaries, decisions, and action items
-            directly into your team&apos;s documentation and issue trackers.
+            Upload a recording from your conferencing tool, then copy the summary or
+            download a file. You choose which details to share in a document, message or
+            issue tracker.
           </p>
         </div>
 
@@ -202,11 +202,10 @@ export default function IntegrationsPage() {
             className="rounded-xl border border-card-border bg-surface p-5 hover:bg-foreground/5 transition-colors"
           >
             <h3 className="font-semibold text-foreground mb-1 text-sm">
-              Automated Meeting Workflows for Jira &amp; Linear &rarr;
+              From meeting notes to Jira or Linear &rarr;
             </h3>
             <p className="text-xs text-muted">
-              Learn how structured JSON extraction maps meeting tasks to sprint
-              backlogs.
+              Turn a checked action item into a ticket with acceptance criteria.
             </p>
           </Link>
           <Link
@@ -228,8 +227,7 @@ export default function IntegrationsPage() {
             Ready to streamline your post-meeting follow-ups?
           </h2>
           <p className="text-muted mb-8 max-w-xl mx-auto">
-            Upload your first meeting recording and export structured summaries
-            and action items in seconds.
+            Upload a recording, review the draft and download your notes.
           </p>
           <Link
             href="/login"

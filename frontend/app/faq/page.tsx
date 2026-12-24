@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "FAQ | MeetMind AI",
@@ -23,17 +22,17 @@ const faqs = [
   {
     question: "How accurate is the AI transcription?",
     answer:
-      "Our transcription pipeline uses Groq-hosted Whisper-large-v3-turbo in Fast Mode and Deepgram Nova-3 in Speaker Detection Mode, delivering high word-level accuracy on clear recordings. Output fidelity is highest with minimal cross-talk and clean microphone input; heavy background noise or overlapping speakers can introduce occasional word errors, so we recommend reviewing critical quotes.",
+      "Names, dates and numbers are worth checking against the recording. Background noise, accents and overlapping voices can change what appears in the transcript.",
   },
   {
     question: "Do you use my meeting data to train your AI?",
     answer:
-      "No. MeetMind AI does not use your meeting data, transcripts, or uploaded audio to train or fine-tune AI models. Uploaded audio and video files are stored only temporarily in ephemeral server storage during preprocessing and deleted immediately after transcription finishes. Transcript text is sent to Groq or NVIDIA NIM under commercial API terms solely to generate your summaries, action items, and chat replies.",
+      "MeetMind does not train its own models on your meetings. External providers process media and text to produce the transcript, notes and chat replies. Their terms and account settings govern how they handle requests.",
   },
   {
     question: "Which languages does MeetMind AI support?",
     answer:
-      "Our Whisper transcription engine supports over 40 languages including English, Spanish, French, German, Portuguese, Italian, Dutch, Japanese, Korean, Chinese, Hindi, Tamil, Telugu, Marathi, Bengali, Arabic, and Russian with automatic language detection. You can also select your preferred output language for generated summaries and translate transcripts directly inside the viewer.",
+      "The transcription service detects the spoken language. Choose English Output or Original Language Output for the summary. If the language code is unrecognized, the app defaults to English. The viewer can also request an English translation of a non-English transcript.",
   },
   {
     question: "Can I use MeetMind AI with Zoom, Google Meet, and Teams?",
@@ -43,32 +42,32 @@ const faqs = [
   {
     question: "What is the difference between Fast Mode and Speaker Detection Mode?",
     answer:
-      "Fast Mode uses Whisper-large-v3-turbo for rapid, low-latency transcription ideal for single-speaker voice memos, lectures, and quick syncs. Speaker Detection Mode routes audio through Deepgram Nova-3 to perform speaker diarization, labeling distinct speakers across multi-person meetings and interviews.",
+      "Fast mode starts with Groq Whisper. Speaker detection starts with Deepgram Nova-3 and requests numbered speaker labels. An error may trigger a retry with the other provider. Open the saved transcript in History with timestamps visible to check available labels.",
   },
   {
     question: "How long are uploaded audio files and transcripts retained?",
     answer:
-      "Original audio and video files are deleted from our temporary processing server immediately after transcription completes. Your generated transcripts, executive summaries, decisions, and action items remain encrypted in your Supabase account so you can search and export them until you delete a meeting or close your account.",
+      "The server attempts to remove temporary recordings when processing ends. Transcripts, summaries and related notes are saved separately in Supabase. You can delete saved meetings from History.",
   },
   {
     question: "What happens if I delete a meeting?",
     answer:
-      "When you delete a meeting from your history—or use the Delete All option—those transcript, summary, decision, and action item rows are permanently removed from our active PostgreSQL database. We do not retain hidden soft-deleted copies of your meeting notes.",
+      "Deleting a meeting removes the saved meeting record. The app cannot remove copies you downloaded or shared. Provider logs and payment records have separate retention policies.",
   },
   {
     question: "How do the Free plan and Pro plan work?",
     answer:
-      "Every new account receives 3 complimentary meetings with full access to transcription, summaries, action items, and exports—no credit card required. Upgrading to Pro is a one-time ₹299 payment via Razorpay that unlocks 100 meetings, unlimited AI meeting chat, and priority processing without recurring subscription charges.",
+      "Free accounts have a limit of three saved meetings. A one-time ₹299 Pro upgrade increases that limit to 100, including existing meetings. The same upload and chat rate limits apply on both plans.",
   },
   {
     question: "How is payment data handled with Razorpay?",
     answer:
-      "All Pro plan checkouts are processed inside Razorpay's PCI-DSS compliant gateway supporting UPI, cards, and netbanking. MeetMind AI never collects or stores your card numbers or UPI PINs; we only store your Razorpay order ID, payment ID, and cryptographic signature verification status.",
+      "Razorpay handles checkout. The server verifies the payment and records the order ID, payment ID, amount, plan, account, date and status. Use the order or payment ID for billing questions.",
   },
   {
     question: "Can I export my meeting notes to Notion, Slack, or Jira?",
     answer:
-      "Yes. Every processed meeting can be exported with one click as structured Markdown (.md) or plain text (.txt), and individual summaries or action-item checklists can be copied cleanly into Slack channels, Notion pages, or Jira/Linear sprint boards.",
+      "You can download Markdown or plain text and copy reviewed excerpts into your own tools. Both formats contain the transcript. Check the file before sharing it. MeetMind does not automatically create tickets or post to channels.",
   },
 ];
 
@@ -88,7 +87,7 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -163,7 +162,7 @@ export default function FAQPage() {
               Security Architecture &rarr;
             </h3>
             <p className="text-xs text-muted">
-              TLS, AES-256, RLS policies, and data deletion.
+              File processing, access controls and deletion.
             </p>
           </Link>
           <Link

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Cookie, Info } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cookies Policy | MeetMind AI",
+  title: "Cookies Policy",
   description:
     "Learn how MeetMind AI uses cookies for authentication, session management, Google Analytics, Razorpay checkout, and Google AdSense personalized advertising.",
   openGraph: {
@@ -62,16 +62,13 @@ export default function CookiesPolicyPage() {
           </h1>
         </div>
         <p className="text-sm text-muted mb-8">
-          Effective Date: 04 July 2026 &middot; Last Updated: 14 December 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
         </p>
 
         <div className="prose prose-invert prose-lg max-w-none">
           <p className="text-muted leading-relaxed">
-            At MeetMind AI, we believe in complete transparency about how we
-            collect and use your data. This Cookies Policy explains what cookies
-            are, the specific categories of cookies used on our platform, how
-            Google AdSense uses advertising cookies on public pages, and how you
-            can manage or opt out of them.
+            This page explains how sign-in, reviews, checkout, analytics and optional blog
+            advertising use cookies, and where you can change your preferences.
           </p>
 
           <h2 className="text-2xl font-semibold text-foreground mt-10 mb-4">
@@ -89,11 +86,10 @@ export default function CookiesPolicyPage() {
             How We Use Cookies
           </h2>
           <p className="text-muted leading-relaxed mb-6">
-            MeetMind AI uses cookies for four operational purposes:
-            authenticating your account securely, maintaining active application
-            sessions and checkout flows, measuring site performance via Google
-            Analytics, and serving advertisements on public pages via Google
-            AdSense.
+            Cookies keep you signed in, support checkout and help measure site usage.
+            After a review submission, the site sets a cookie for 15 minutes to limit
+            repeat submissions from the same browser. When blog ads are enabled, Google
+            and its partners may also use advertising cookies.
           </p>
 
           <div className="space-y-6">
@@ -133,11 +129,10 @@ export default function CookiesPolicyPage() {
                 Google Analytics (Performance)
               </h3>
               <p className="text-sm text-muted leading-relaxed">
-                We use Google Analytics (GA4) to understand aggregate traffic
-                patterns across our marketing pages and blog articles. These
-                cookies collect anonymized usage metrics such as page views,
-                referral sources, and browser viewport dimensions so we can
-                improve documentation quality and page load performance.
+                Google Analytics runs across the site, including workspace pages. It can
+                use cookies to measure visits, page views and referral sources. We also
+                use Vercel Analytics and Speed Insights for traffic and performance
+                reporting.
               </p>
             </div>
 
@@ -148,10 +143,9 @@ export default function CookiesPolicyPage() {
               </h3>
               <div className="text-sm text-muted space-y-3 leading-relaxed">
                 <p>
-                  MeetMind AI uses Google AdSense to serve advertisements on
-                  public blog and informational pages (Google AdSense is not
-                  loaded on private authenticated workspace routes such as
-                  meeting history, action items, or upload dashboards).
+                  Only published blog articles can request the Google AdSense script, and
+                  only when advertising is enabled. The publisher verification tag alone
+                  does not display ads.
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
@@ -197,17 +191,13 @@ export default function CookiesPolicyPage() {
           </div>
 
           <h2 className="text-2xl font-semibold text-foreground mt-12 mb-4">
-            Media Processing, Whisper Retention &amp; Billing Data
+            Meeting files and payments
           </h2>
           <p className="text-muted leading-relaxed mb-4">
-            Cookies do not contain your meeting audio or transcripts. Uploaded
-            audio and video files are processed in temporary server memory/disk
-            for 16kHz conversion and Whisper/Deepgram transcription and are
-            deleted immediately once transcription finishes. Generated
-            transcripts and summaries are stored in your Supabase account until
-            you delete them, while Razorpay retains only verified order/payment
-            identifiers for billing and refund compliance. For complete details,
-            review our{" "}
+            Meeting recordings and transcripts are not saved in cookies.
+            The server uses temporary files for transcription and saves
+            meeting notes in Supabase. Razorpay handles checkout.
+            For details about storage and deletion, see our{" "}
             <Link
               href="/legal/privacy"
               className="text-accent-blue underline hover:text-foreground transition-colors"

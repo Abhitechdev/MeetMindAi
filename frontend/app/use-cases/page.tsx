@@ -21,13 +21,13 @@ const USE_CASES = [
     description: "Convert recorded lectures, seminars, and study group sessions into searchable text transcripts and executive study summaries.",
     workflow: [
       "Upload MP3, WAV, or MP4 recordings of lectures (up to 100MB).",
-      "Process audio using Whisper speech-to-text to capture technical terms.",
+      "Check technical terms against your lecture slides.",
       "Review the structured executive summary for key lecture concepts.",
       "Ask the AI Assistant direct questions about formulas, definitions, or exam topics."
     ],
     benefits: [
-      "Save hours of manual typing and re-listening",
-      "Instant keyword search across all class recordings",
+      "Timed sections to help locate a passage",
+      "Keyword search inside a saved transcript",
       "Multi-language support for foreign language courses"
     ]
   },
@@ -40,14 +40,14 @@ const USE_CASES = [
     badgeStyle: "bg-accent-blue/10 text-accent-blue border-accent-blue/20",
     description: "Transcribe qualitative interviews, oral histories, and research panels with privacy-first data handling.",
     workflow: [
-      "Upload recorded audio or video interviews from field research.",
+      "Upload only interviews approved for outside processing.",
       "Select Speaker Detection Mode to separate distinct interviewees.",
-      "Generate verbatim transcripts and structural topic breakdowns.",
+      "Verify the draft transcript against the source recording.",
       "Export structured notes to Markdown or TXT for analysis software."
     ],
     benefits: [
       "No third-party bot joining sensitive research calls",
-      "Data processed securely with zero AI model training",
+      "Review speaker labels alongside timestamps",
       "Speaker diarization for multi-person panels"
     ]
   },
@@ -62,12 +62,12 @@ const USE_CASES = [
     workflow: [
       "Record discovery or status calls with clients.",
       "Process audio post-call without interrupting conversation flow.",
-      "Instantly extract agreed deliverables, deadlines, and client decisions.",
-      "Export action items directly into client emails or project boards."
+      "Check proposed deadlines against the client’s final decision.",
+      "Copy confirmed tasks into your email or project board."
     ],
     benefits: [
-      "Prevent scope creep with explicit decision logs",
-      "Never miss client deliverables or key promises",
+      "A record of agreed changes",
+      "A checklist to review with the client",
       "Professional summary exports in one click"
     ]
   },
@@ -86,9 +86,9 @@ const USE_CASES = [
       "Query meeting context with the AI Assistant to recall past project commitments."
     ],
     benefits: [
-      "Eliminate meeting catch-up overhead across time zones",
-      "Centralized, searchable decision archive",
-      "Clear task accountability for every project"
+      "Written handoffs for teammates in other time zones",
+      "Decision history across meetings",
+      "Tasks you can mark complete"
     ]
   }
 ];

@@ -64,7 +64,7 @@ export default function AboutContent() {
               </div>
               <h2 className="text-2xl font-bold text-foreground tracking-tight">Built by Abhishek</h2>
               <p className="text-sm text-muted leading-relaxed max-w-xl">
-                &quot;I created MeetMind AI to eliminate manual note-taking and ensure teams never lose critical decisions or action items after a call.&quot;
+                Abhishek built MeetMind AI to help people find decisions and follow-up tasks after a call.
               </p>
               <Link 
                 href="/authors/abhishek" 
@@ -90,10 +90,10 @@ export default function AboutContent() {
             </div>
             <h2 className="text-2xl font-bold text-foreground mb-4 tracking-tight">The Problem</h2>
             <p className="text-sm text-muted leading-relaxed mb-4">
-              Every day, professionals spend thousands of hours in meetings. Brilliant ideas are shared, critical decisions are finalized, and complex action items are assigned.
+              Someone says they’ll send the revised proposal on Friday. Later in the call, the deadline moves to Monday.
             </p>
             <p className="text-sm text-muted leading-relaxed">
-              Yet within 24 hours, over 70% of conversation details decay. Context gets lost, decisions are re-debated, and teams waste time figuring out what was committed.
+              If your notes only capture the first date, you may end up chasing someone for work that isn’t due yet.
             </p>
           </motion.div>
 
@@ -108,10 +108,10 @@ export default function AboutContent() {
             </div>
             <h2 className="text-2xl font-bold text-foreground mb-4 tracking-tight">Our Solution</h2>
             <p className="text-sm text-muted leading-relaxed mb-4">
-              MeetMind AI acts as an objective, instant memory for your workflow by combining Whisper speech recognition with state-of-the-art language models.
+              MeetMind turns an uploaded recording into a transcript and a draft summary.
             </p>
             <p className="text-sm text-muted leading-relaxed">
-              We don&apos;t just generate raw text—we extract actionable intelligence: executive overviews, decision logs, and task assignments so you can focus on the meeting itself.
+              Search for the original date, check the correction and share the agreed deadline with your team.
             </p>
           </motion.div>
         </div>
@@ -143,15 +143,15 @@ export default function AboutContent() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Private by Design</h3>
-              <p className="text-xs text-muted leading-relaxed">Your audio recordings are processed securely on protected infrastructure and never used to train public AI models.</p>
+              <p className="text-xs text-muted leading-relaxed">You choose which recordings to send for processing. Check the privacy policy before uploading sensitive material.</p>
             </div>
             
             <div className="glass-card glass-card-hover p-6 rounded-2xl border border-card-border/80">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4 text-emerald-400">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Signal Over Noise</h3>
-              <p className="text-xs text-muted leading-relaxed">We filter out casual chatter and filler words to highlight actionable decisions, promises, and deliverables.</p>
+              <h3 className="font-semibold text-foreground mb-2">Check the details</h3>
+              <p className="text-xs text-muted leading-relaxed">Compare the suggested decisions and tasks with the transcript before assigning work.</p>
             </div>
           </div>
         </motion.div>
@@ -169,33 +169,33 @@ export default function AboutContent() {
             <h2 className="text-2xl font-bold text-foreground tracking-tight">Publisher & Editorial Standards</h2>
           </div>
           <p className="text-sm text-muted leading-relaxed mb-8">
-            MeetMind AI is committed to maintaining strict standards for all public documentation, help guides, and technical articles published on our platform. Our editorial philosophy prioritizes accuracy, transparency, and actionable value for technical leaders and remote teams.
+            Our guides explain how to prepare recordings, check draft notes and share the parts your team needs.
           </p>
 
           <div className="space-y-8">
             <div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Publisher Information</h3>
               <p className="text-sm text-muted leading-relaxed">
-                MeetMind AI is an independent software tool built to provide privacy-first meeting intelligence. All content, comparative guides, and product documentation are published directly by founder and developer Abhishek. We do not accept sponsored placements or paid product reviews.
+                Abhishek, the founder and developer of MeetMind AI, publishes the guides and handles corrections.
               </p>
             </div>
 
             <div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Editorial Approach & Verification</h3>
               <p className="text-sm text-muted leading-relaxed mb-3">
-                Our content strategy strictly adheres to an objective, engineering-first perspective. We verify every technical claim against actual code behavior.
+                The guides distinguish product behavior, examples and measurements.
               </p>
               <ul className="list-disc list-inside text-sm text-muted space-y-2 ml-2">
-                <li><strong className="text-foreground">Human Engineering Review:</strong> All architecture guides and comparison matrices are reviewed directly by our founding developer.</li>
-                <li><strong className="text-foreground">Fact-Checking:</strong> Product capabilities (both ours and external tools) are verified using official documentation, API references, and documented feature sets.</li>
-                <li><strong className="text-foreground">Transcript Grounding:</strong> Meeting summaries and AI chat responses are strictly grounded in your uploaded audio transcript to minimize hallucinations. Users are encouraged to review AI-generated notes against source recordings.</li>
+                <li>Product walkthroughs describe the steps you can take in the app.</li>
+                <li>Examples use fictional dialogue to explain how to review notes.</li>
+                <li>Test guides describe the inputs and checks so you can try them on your own recordings.</li>
               </ul>
             </div>
 
             <div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Corrections Policy</h3>
               <p className="text-sm text-muted leading-relaxed">
-                The AI landscape moves rapidly. When new models are released or competitor features are updated, we actively revise our documentation. If a factual error is identified in our technical reviews or product guides, we correct it promptly and add a &quot;Last Updated&quot; timestamp to the article to reflect the change.
+                If a step differs from what you see in the app, send us the page URL and the step you tried. Leave out private meeting details.
               </p>
             </div>
 

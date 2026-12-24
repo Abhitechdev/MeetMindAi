@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { Check, ShieldCheck, CreditCard } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Pricing | MeetMind AI",
   description:
-    "Simple, transparent pricing for MeetMind AI. Start free with 3 meetings or upgrade once via Razorpay for 100 meetings, unlimited AI chat, and priority processing.",
+    "Compare the free 3-meeting limit with the one-time ₹299 Pro upgrade for up to 100 saved meetings.",
   openGraph: {
     title: "Pricing | MeetMind AI",
     description:
-      "Simple, transparent pricing for MeetMind AI with no recurring subscription traps.",
+      "Compare the Free and Pro meeting limits and see what both plans include.",
     url: "https://www.meetmindai.co.in/pricing",
     siteName: "MeetMind AI",
     locale: "en_US",
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 const comparisonRows = [
   {
-    feature: "Meeting Processing Allowance",
+    feature: "Saved meeting limit",
     free: "3 Meetings",
     pro: "100 Meetings",
   },
@@ -35,22 +34,22 @@ const comparisonRows = [
   {
     feature: "Fast Mode Transcription (Whisper Large v3 Turbo)",
     free: "Included",
-    pro: "Included with Priority Queue",
+    pro: "Included",
   },
   {
     feature: "Speaker Detection Mode (Deepgram Nova-3 Diarization)",
     free: "Included",
-    pro: "Included with Priority Queue",
+    pro: "Included",
   },
   {
     feature: "Executive Summary, Decisions & Action Items",
-    free: "Included (Llama 3.3 70B)",
-    pro: "Included (Llama 3.3 70B)",
+    free: "Included",
+    pro: "Included",
   },
   {
     feature: "AI Meeting Chat & Cross-Meeting Memory",
-    free: "Standard Access",
-    pro: "Unlimited AI Chat",
+    free: "Included with rate limits",
+    pro: "Included with rate limits",
   },
   {
     feature: "Markdown (.md) & Text (.txt) Export",
@@ -67,19 +66,19 @@ const comparisonRows = [
 const pricingFaqs = [
   {
     q: "Is the Pro plan a recurring monthly subscription?",
-    a: "No. MeetMind AI Pro is a single one-time payment of ₹299 processed securely through Razorpay. You receive an allowance of 100 meeting transcriptions and summaries without automatic recurring charges.",
+    a: "No. A one-time ₹299 payment through Razorpay raises your saved meeting limit to 100. There are no automatic renewals.",
   },
   {
     q: "What payment methods does Razorpay support?",
-    a: "Razorpay supports UPI (Google Pay, PhonePe, Paytm, BHIM), credit and debit cards (Visa, Mastercard, RuPay), and major Indian netbanking providers. MeetMind AI never stores your card numbers or UPI credentials.",
+    a: "Razorpay shows available payment methods at checkout. Keep your order ID or payment ID for support.",
   },
   {
     q: "What happens after I use my 3 free meetings?",
-    a: "Your existing transcripts, executive summaries, action items, and decision logs remain accessible in your history. You can upgrade to the Pro plan at any time from the navigation bar or pricing modal to unlock 100 meetings.",
+    a: "Your saved meetings remain available in History. The Pro limit of 100 includes existing meetings. For example, if you have three saved meetings when you upgrade, you have room for 97 more.",
   },
   {
     q: "What is your refund policy?",
-    a: "Refund requests are reviewed case by case within 7 days of purchase. If you experience a technical billing issue or duplicate charge, email meetmindai.help@zohomail.in with your Razorpay order ID or payment ID.",
+    a: "For refund inquiries, contact meetmindai.help@zohomail.in within 7 days of payment. Include the Razorpay order ID or payment ID. Requests are reviewed case by case.",
   },
 ];
 
@@ -91,7 +90,7 @@ export default function PricingPage() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "100 AI meeting transcriptions, summaries, and action item extraction.",
+      "Save up to 100 meetings, including existing meetings, with a one-time Pro upgrade.",
     url: "https://www.meetmindai.co.in/pricing",
     publisher: {
       "@type": "Organization",
@@ -102,14 +101,13 @@ export default function PricingPage() {
       url: "https://www.meetmindai.co.in/pricing",
       priceCurrency: "INR",
       price: "299.00",
-      priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
     },
   };
 
   return (
     <div className="min-h-screen bg-background">
-      <Script
+      <script
         id="pricing-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -144,10 +142,9 @@ export default function PricingPage() {
             Simple, Transparent Pricing
           </h1>
           <p className="text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Test MeetMind AI free with zero credit card required, or unlock 100
-            meetings with a straightforward one-time Razorpay upgrade. Every
-            plan includes Whisper speech-to-text, speaker diarization, and
-            structured AI summaries.
+            Start with up to three saved meetings for free. A one-time ₹299 upgrade raises
+            the limit to 100. Both plans include transcription, speaker detection,
+            summaries, chat and exports.
           </p>
         </div>
 
@@ -198,7 +195,7 @@ export default function PricingPage() {
           {/* Pro Plan */}
           <div className="rounded-3xl border border-purple-500/30 bg-surface/50 p-8 xl:p-10 flex flex-col relative overflow-hidden shadow-[0_0_40px_rgba(168,85,247,0.1)]">
             <div className="absolute top-0 right-0 bg-gradient-to-r from-accent-purple to-accent-blue px-4 py-1 text-xs font-bold text-white rounded-bl-lg">
-              MOST POPULAR
+              ONE-TIME UPGRADE
             </div>
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-foreground">Pro</h2>
@@ -225,20 +222,20 @@ export default function PricingPage() {
               <li className="flex gap-3 text-sm text-foreground">
                 <Check className="h-5 w-5 flex-shrink-0 text-accent-purple" />
                 <span>
-                  <strong>100</strong> Meetings allowance
+                  <strong>100</strong> saved meetings in total
                 </span>
               </li>
               <li className="flex gap-3 text-sm text-foreground">
                 <Check className="h-5 w-5 flex-shrink-0 text-accent-purple" />
-                <span>Unlimited AI Meeting Chat &amp; Memory Queries</span>
+                <span>Meeting chat and cross-meeting questions</span>
               </li>
               <li className="flex gap-3 text-sm text-foreground">
                 <Check className="h-5 w-5 flex-shrink-0 text-accent-purple" />
-                <span>Priority Processing &amp; Speaker Diarization</span>
+                <span>Speaker detection</span>
               </li>
               <li className="flex gap-3 text-sm text-foreground">
                 <Check className="h-5 w-5 flex-shrink-0 text-accent-purple" />
-                <span>Access to New Export &amp; Workflow Updates</span>
+                <span>Markdown and plain-text downloads</span>
               </li>
             </ul>
           </div>
@@ -317,10 +314,9 @@ export default function PricingPage() {
               </h2>
             </div>
             <p className="text-sm text-muted leading-relaxed">
-              Both Free and Pro accounts receive identical privacy protections:
-              raw uploaded audio and video files are deleted from temporary
-              server disk immediately after transcription finishes, and private
-              transcripts are never used to train AI models. Learn more on our{" "}
+              Both plans use the same processing services. The server attempts
+              to remove temporary files when processing ends. Saved meeting
+              notes remain available separately. Learn more on our{" "}
               <Link
                 href="/security"
                 className="text-accent-blue underline hover:text-foreground"
