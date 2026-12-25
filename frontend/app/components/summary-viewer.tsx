@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 
 interface SummaryViewerProps {
   executiveSummary: string;
-  keyDecisions: string[];
-  actionItems: string[];
+  keyDecisions: (string | { text: string })[];
+  actionItems: (string | { text: string })[];
   nextSteps: string[];
 }
 
@@ -80,7 +80,7 @@ export default function SummaryViewer({
       >
         {keyDecisions && keyDecisions.length > 0 ? (
           <ul className="space-y-1.5">
-            {keyDecisions.map((item: any, i) => (
+            {keyDecisions.map((item, i) => (
               <motion.li
                 key={i}
                 className="flex gap-3 text-[13px] text-foreground/70 font-medium"
@@ -111,7 +111,7 @@ export default function SummaryViewer({
       >
         {actionItems && actionItems.length > 0 ? (
           <ul className="space-y-1.5">
-            {actionItems.map((item: any, i) => (
+            {actionItems.map((item, i) => (
               <motion.li
                 key={i}
                 className="flex gap-3 text-[13px] text-foreground/70 font-medium"
