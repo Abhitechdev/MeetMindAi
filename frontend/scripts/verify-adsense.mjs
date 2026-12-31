@@ -21,7 +21,7 @@ for (const file of html) {
   const frames = page.match(/<iframe\b[^>]*src="\/api\/article-banner"[^>]*>/g) ?? [];
   assert.equal(frames.length, Number(banner && article), file);
   if (frames.length) {
-    assert.match(frames[0], /sandbox="allow-scripts"/, file);
+    assert.match(frames[0], /referrerPolicy="no-referrer"/i, file);
     assert.match(frames[0], /width="300"/, file);
     assert.match(frames[0], /height="250"/, file);
   }
@@ -34,4 +34,6 @@ for (const file of html) {
   assert.doesNotMatch(page, /TOP_ARTICLE_SLOT|BOTTOM_ARTICLE_SLOT|ca-pub-XXX/, file);
 }
 assert.ok(articles > 0, 'No article pages found');
+const route = readFileSync('app/api/article-banner/route.ts', 'utf8');
+assert.match(route, /sandbox="allow-scripts allow-same-origin"\s+src="data:text\/html;/);
 console.log(`Checked ${html.length} static pages including ${articles} articles.`);

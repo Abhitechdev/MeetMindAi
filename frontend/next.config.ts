@@ -270,7 +270,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://bauval.org/22/; style-src 'unsafe-inline'; frame-src https:; img-src https: data:; connect-src https://bauval.org; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
+            value: "default-src 'none'; script-src 'unsafe-inline' https://bauval.org/22/; style-src 'unsafe-inline'; frame-src data: https:; img-src https: data:; connect-src https://bauval.org; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
           },
         ],
       },

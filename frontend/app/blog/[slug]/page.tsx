@@ -321,7 +321,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   width="300"
                   height="250"
                   loading="lazy"
-                  sandbox="allow-scripts"
                   referrerPolicy="no-referrer"
                   className="max-w-[100vw] border-0"
                 />
