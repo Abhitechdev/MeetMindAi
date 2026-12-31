@@ -13,7 +13,7 @@ export function GET(request: Request) {
   return new Response(`<!doctype html>
 <html lang="en"><head><title>Advertisement</title></head>
 <body style="margin:0;overflow:hidden">
-<script>var atOptions = {key:'${key}',format:'iframe',height:250,width:300,params:{}};</script>
+<script>window.atOptions = {key:'${key}',format:'iframe',height:250,width:300,params:{}};</script>
 <script data-cfasync="false" src="${src}"></script>
 </body></html>`, {
     headers: {
