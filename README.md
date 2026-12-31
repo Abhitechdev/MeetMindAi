@@ -89,18 +89,11 @@ MeetMind is continuously evaluated using a structured 50+ question benchmark cov
 ## Deployment
 The frontend is optimized for Vercel deployment. The backend can be deployed to any Docker-compatible hosting platform. Ensure all environment variables are securely configured.
 
-### AdSense verification and review
+### Adsterra article banner
 
-Leave `NEXT_PUBLIC_ADSENSE_APPROVED` unset during review. [Google supports three ways to connect a site](https://support.google.com/adsense/answer/7584263?hl=en). MeetMind provides two that work without loading the ad script.
+Set `NEXT_PUBLIC_ADSTERRA_BANNER_ENABLED=true` before building to show one 300 × 250 banner after each published article. Keep adult ads disabled on the Adsterra unit. The banner runs in a sandbox that blocks popups and top-level navigation. The Google publisher tag and ads.txt entry remain for verification. The site does not load the AdSense script.
 
-- **Meta tag** — [the root layout](frontend/app/layout.tsx) puts `google-adsense-account` in the [homepage](https://www.meetmindai.co.in/) HTML head. Its value should match the account's publisher ID with the `ca-` prefix.
-- **Ads.txt** — [the public file](https://meetmindai.co.in/ads.txt) comes from [frontend/public/ads.txt](frontend/public/ads.txt) and uses the same publisher ID without the `ca-` prefix.
-
-If AdSense asks you to connect the site, choose **Meta tag** and click **Verify**. If the site is already connected, check the rejection email for outstanding issues before resubmitting. Verification alone does not guarantee approval.
-
-After approval, set `NEXT_PUBLIC_ADSENSE_APPROVED=true` and redeploy to load the ad script on blog articles. Google does not set this variable automatically.
-
-To check a production build locally, run `npm run build` and then `node scripts/verify-adsense.mjs` from `frontend/`. For a build with the flag enabled, run `node scripts/verify-adsense.mjs --approved` instead.
+From `frontend/`, run `npm run build` followed by `node scripts/verify-adsense.mjs --banner`. To disable banners, unset the flag, rebuild and run the check without `--banner`.
 
 ## Screenshots
 *(Add screenshots here)*

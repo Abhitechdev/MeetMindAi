@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 31 December 2026
         </p>
       </header>
 
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-4">
-            3. Third-Party Services &amp; Google AdSense Disclosures
+            3. Third-Party Services &amp; Advertising
           </h2>
           <p className="mb-3">
             We rely on specialized third-party infrastructure and service
@@ -134,53 +134,10 @@ export default function PrivacyPolicyPage() {
               included in the shared site layout, including workspace pages.
             </li>
             <li>
-              <strong>Google AdSense and advertising cookies:</strong> When advertising is
-              enabled, published blog articles may include ads. The site uses a publisher
-              ID for verification. Login, review and workspace pages do not request the
-              AdSense script.
-              <div className="mt-2 pl-4 border-l-2 border-white/10 space-y-2 text-sm text-foreground/80">
-                <p>
-                  Third-party vendors, including Google, use cookies to serve
-                  ads based on a user&apos;s prior visits to this website or
-                  other websites across the Internet.
-                </p>
-                <p>
-                  Google&apos;s use of advertising cookies enables it and its
-                  partners to serve ads to our visitors based on their visit to
-                  MeetMind AI and/or other sites on the Internet.
-                </p>
-                <p>
-                  Users may opt out of personalized advertising at any time by
-                  visiting{" "}
-                  <a
-                    href="https://adssettings.google.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-foreground transition-colors font-medium"
-                  >
-                    Google Ads Settings (adssettings.google.com)
-                  </a>
-                  . Alternatively, users can opt out of a third-party
-                  vendor&apos;s use of cookies for personalized advertising by
-                  visiting{" "}
-                  <a
-                    href="https://www.aboutads.info"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-foreground transition-colors font-medium"
-                  >
-                    www.aboutads.info
-                  </a>
-                  . For more details, see our{" "}
-                  <Link
-                    href="/legal/cookies-policy"
-                    className="underline underline-offset-2 hover:text-foreground transition-colors font-medium"
-                  >
-                    Cookies Policy
-                  </Link>
-                  .
-                </p>
-              </div>
+              <strong>Adsterra:</strong> When a banner loads on a published blog article,
+              your browser connects to Adsterra and its advertising partners. They may
+              receive your IP address and browser information and use cookies to serve
+              ads and measure impressions.
             </li>
           </ul>
         </section>
@@ -269,7 +226,7 @@ export default function PrivacyPolicyPage() {
             <li>Request correction of inaccurate account or profile data.</li>
             <li>Delete individual meeting transcripts or request full deletion of your data and account.</li>
             <li>Export your meeting transcripts and summaries in Markdown or TXT format.</li>
-            <li>Opt out of personalized advertising cookies via Google Ads Settings or www.aboutads.info.</li>
+            <li>Restrict third-party cookies in your browser. See our <Link href="/legal/cookies-policy" className="underline">Cookies Policy</Link> for details.</li>
           </ul>
           <p className="mt-3">
             If you are located in the EU (GDPR), India (DPDP Act), or

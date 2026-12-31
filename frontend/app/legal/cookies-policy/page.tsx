@@ -5,7 +5,7 @@ import { Cookie, Info } from "lucide-react";
 export const metadata: Metadata = {
   title: "Cookies Policy",
   description:
-    "Learn how MeetMind AI uses cookies for authentication, session management, Google Analytics, Razorpay checkout, and Google AdSense personalized advertising.",
+    "Learn how MeetMind AI uses cookies for sign-in, analytics, Razorpay checkout and optional advertising on blog articles.",
   openGraph: {
     title: "Cookies Policy | MeetMind AI",
     description:
@@ -62,7 +62,7 @@ export default function CookiesPolicyPage() {
           </h1>
         </div>
         <p className="text-sm text-muted mb-8">
-          Effective Date: 04 July 2026 &middot; Last Updated: 24 December 2026
+          Effective Date: 04 July 2026 &middot; Last Updated: 31 December 2026
         </p>
 
         <div className="prose prose-invert prose-lg max-w-none">
@@ -79,7 +79,7 @@ export default function CookiesPolicyPage() {
             you visit a website. First-party cookies are set directly by
             MeetMind AI to keep your workspace signed in, while third-party
             cookies are set by integrated services such as Google Analytics,
-            Google AdSense, and Razorpay.
+            Adsterra and Razorpay.
           </p>
 
           <h2 className="text-2xl font-semibold text-foreground mt-10 mb-4">
@@ -88,8 +88,8 @@ export default function CookiesPolicyPage() {
           <p className="text-muted leading-relaxed mb-6">
             Cookies keep you signed in, support checkout and help measure site usage.
             After a review submission, the site sets a cookie for 15 minutes to limit
-            repeat submissions from the same browser. When blog ads are enabled, Google
-            and its partners may also use advertising cookies.
+            repeat submissions from the same browser. When blog ads are enabled, the ad
+            provider and its partners may also use advertising cookies.
           </p>
 
           <div className="space-y-6">
@@ -139,53 +139,14 @@ export default function CookiesPolicyPage() {
             <div className="rounded-xl border border-card-border bg-surface p-6">
               <h3 className="text-xl font-medium text-foreground flex items-center gap-2 mb-3">
                 <span className="h-2 w-2 rounded-full bg-purple-500"></span>
-                Advertising &amp; Third-Party Cookies (Google AdSense)
+                Advertising &amp; Third-Party Cookies
               </h3>
               <div className="text-sm text-muted space-y-3 leading-relaxed">
                 <p>
-                  Only published blog articles can request the Google AdSense script, and
-                  only when advertising is enabled. The publisher verification tag alone
-                  does not display ads.
+                  When enabled, an Adsterra banner appears after the article text.
+                  Adsterra and its partners may use cookies to deliver and measure ads.
+                  You can restrict third-party cookies in your browser settings.
                 </p>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>
-                    Third-party vendors, including Google, use cookies to serve
-                    ads based on a user&apos;s prior visits to this website
-                    (MeetMind AI) or other websites across the Internet.
-                  </li>
-                  <li>
-                    Google&apos;s use of advertising cookies enables it and its
-                    partners to serve ads to users based on their visit to our
-                    site and/or other sites on the Internet.
-                  </li>
-                  <li>
-                    Users may opt out of personalized advertising at any time by
-                    visiting{" "}
-                    <a
-                      href="https://adssettings.google.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent-blue underline hover:text-foreground transition-colors"
-                    >
-                      Google Ads Settings (https://adssettings.google.com)
-                    </a>
-                    .
-                  </li>
-                  <li>
-                    Alternatively, users can opt out of a third-party
-                    vendor&apos;s use of cookies for personalized advertising by
-                    visiting{" "}
-                    <a
-                      href="https://www.aboutads.info"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent-blue underline hover:text-foreground transition-colors"
-                    >
-                      www.aboutads.info
-                    </a>
-                    .
-                  </li>
-                </ul>
               </div>
             </div>
           </div>
@@ -213,26 +174,7 @@ export default function CookiesPolicyPage() {
               <strong>Managing Cookies:</strong> Most web browsers allow you to
               block or clear cookies in browser settings. Note that disabling
               essential authentication cookies prevents signing in to your
-              MeetMind AI workspace. You can adjust personalized ad preferences
-              anytime via{" "}
-              <a
-                href="https://adssettings.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-foreground"
-              >
-                adssettings.google.com
-              </a>{" "}
-              or{" "}
-              <a
-                href="https://www.aboutads.info"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-foreground"
-              >
-                www.aboutads.info
-              </a>
-              .
+              MeetMind AI workspace.
             </p>
           </div>
         </div>

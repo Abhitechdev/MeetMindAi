@@ -7,7 +7,6 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from "../../../lib/mdx";
-import Script from "next/script";
 import GradientBackground from "../../components/gradient-background";
 import AuthorBio from "../../../components/AuthorBio";
 
@@ -70,6 +69,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   }
 
   const relatedArticles = getRelatedArticles(slug, article.metadata.category, article.metadata.tags, 4);
+  const showBanner = process.env.NEXT_PUBLIC_ADSTERRA_BANNER_ENABLED === "true";
 
   const headings = Array.from(article.content.matchAll(/^(#{2,3})\s+(.+)$/gm)).map(match => {
     const level = match[1].length;
@@ -200,13 +200,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <main className="relative min-h-screen pb-12">
       <GradientBackground />
-      {process.env.NEXT_PUBLIC_ADSENSE_APPROVED === "true" && (
-        <Script
-          id="adsbygoogle-init"
-          crossOrigin="anonymous"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8627957484050006"
-        />
-      )}
       
       {/* Skip to Content */}
       <a href="#article-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent-blue text-white p-2 rounded z-50">
@@ -317,6 +310,23 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 }}
               />
             </div>
+
+            {showBanner && (
+              <aside aria-label="Advertisement" className="my-10 flex flex-col items-center gap-2">
+                <span className="text-xs text-muted">Advertisement</span>
+                <iframe
+                  key={slug}
+                  title="Adsterra advertisement"
+                  src="/api/article-banner"
+                  width="300"
+                  height="250"
+                  loading="lazy"
+                  sandbox="allow-scripts"
+                  referrerPolicy="no-referrer"
+                  className="max-w-[100vw] border-0"
+                />
+              </aside>
+            )}
 
             <AuthorBio />
 
