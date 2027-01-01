@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 
 const root = '.next/server/app';
 const banner = process.argv.includes('--banner');
@@ -35,5 +36,21 @@ for (const file of html) {
 }
 assert.ok(articles > 0, 'No article pages found');
 const route = readFileSync('app/api/article-banner/route.ts', 'utf8');
-assert.match(route, /sandbox="allow-scripts allow-same-origin"\s+src="data:text\/html;/);
+assert.match(route, /sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation"\s+src="data:text\/html;/);
+assert.doesNotMatch(route, /allow-popups|window\.open\(|abscloud\.org|bauval\.org\/14\//);
+
+// Exercise the banner's inline listener without contacting the ad network.
+const listeners = {};
+const document = { addEventListener(type, handler) { listeners[type] = handler; } };
+runInNewContext(route.match(/<script>([\s\S]*?)<\/script>/)[1], { document });
+listeners.load({ target: { tagName: 'IFRAME', contentDocument: document } });
+for (const [isTrusted, protocol, expected] of [
+  [false, 'https:', '_blank'],
+  [true, 'javascript:', '_blank'],
+  [true, 'https:', '_top'],
+]) {
+  const link = { protocol, target: '_blank' };
+  listeners.click({ isTrusted, target: { closest: () => link } });
+  assert.equal(link.target, expected);
+}
 console.log(`Checked ${html.length} static pages including ${articles} articles.`);
