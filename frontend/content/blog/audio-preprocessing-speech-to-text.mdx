@@ -1,12 +1,12 @@
 ---
-title: "How to prepare a meeting recording before uploading it"
-seoTitle: "Prepare meeting audio for transcription with FFmpeg"
-description: "Find the right audio track, remove a screen share and check file size before uploading a meeting to MeetMind AI."
-seoDescription: "Find the right audio track, remove a screen share and check file size before uploading a meeting to MeetMind AI."
+title: "How to fix missing voices in a meeting recording before transcription"
+seoTitle: "How to recover missing voices from an MP4 with FFmpeg"
+description: "If the recording sounds like a one-sided interview, check the audio tracks before reaching for a noise filter. Learn when to copy one track and when to mix two."
+seoDescription: "Find a missing speaker in an MP4, extract an AAC track or mix two microphones with FFmpeg. Check the result before you upload it for transcription."
 slug: "audio-preprocessing-speech-to-text"
 author: "Abhishek"
 publishedAt: "2026-10-02T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2027-01-02T00:00:00Z"
 tags: ["Audio Processing", "FFmpeg", "Transcription"]
 category: "Engineering"
 coverImage: "/images/blog/audio-preprocessing-stt.jpg"
@@ -16,43 +16,61 @@ draft: false
 canonical: ""
 ---
 
-You open a two-hour screen recording and hear the presenter clearly. The questions from the room are barely audible. Before trying a noise filter, check for a second audio track. You might be listening to the presenter’s microphone while the questions sit in a separate stream.
+You can hear the interviewer ask about the budget. Then there’s a long pause, followed by “That sounds reasonable.” Where did the answer go?
 
-Keep the original. For this walkthrough, work in a separate folder with a copy called `review.mp4`. The commands use [FFmpeg](https://ffmpeg.org/ffmpeg.html) and [ffprobe](https://ffmpeg.org/ffprobe.html). You can also use the audio track menu in a media player to listen before choosing.
+Open the recording in a player with an audio track menu. Play the same ten seconds on each track. If the missing reply turns up on track two, you can save the conversation without booking another call.
 
-## Find the conversation
+Keep the original and work on a copy called `review.mp4`. The examples use [FFmpeg](https://ffmpeg.org/ffmpeg.html) and [ffprobe](https://ffmpeg.org/ffprobe.html). Each command writes to a new filename and stops if that file already exists.
+
+## Find out how the recorder stored the voices
 
 ```sh
 ffprobe -v error -select_streams a -show_entries stream=index,codec_name,channels,sample_rate:stream_tags=title,language -of json review.mp4
 ```
 
-Count the entries under `streams`. A single entry with two channels means one stereo stream. Two entries mean you have two audio streams to inspect. A title like “Microphone” can help, but play a question and its answer to confirm which voices you hear.
+Count the entries under `streams`. The `channels` number belongs to each entry. One stereo stream has two channels, and a recorder can save several stereo streams in the same file.
 
-If one stream holds the whole conversation, use that. If each has only one side, get a mixed recording from the organizer or combine the tracks in an editor and check that the voices line up. Picking either side on its own could turn an interview into a monologue.
+In a ten-second test MP4 with video and two stereo AAC tracks, the audio entries looked like this.
 
-## Save a copy without the screen share
+| File index | Channels | FFmpeg audio selector |
+| --- | ---: | --- |
+| 1 | 2 | `0:a:0` |
+| 2 | 2 | `0:a:1` |
 
-For an MP4 with an AAC soundtrack, this command copies the first audio stream into an M4A file without re-encoding it.
+Video occupied index zero. The selector `0:a:0` asks for the first **audio** stream in the first input file. That’s how the stream marked 1 in the report ends up with a zero at the end of its selector.
+
+## If one track has the whole call
+
+Suppose the first track contains your microphone alone and the second has everyone. Copy the second AAC track to an M4A file without another round of encoding.
 
 ```sh
-ffmpeg -n -i review.mp4 -map 0:a:0 -vn -c:a copy review-audio.m4a
+ffmpeg -n -i review.mp4 -map 0:a:1 -vn -c:a copy review-audio.m4a
 ```
 
-The last zero in `0:a:0` selects the first audio stream. Use `0:a:1` for the second. The `-n` option protects an existing output file from being overwritten.
+Use `0:a:0` if the first track is the complete one. In the test file, copying the second track preserved both channels and the 48 kHz sample rate. Play the new file on its own. If the interviewer already sounds clear alongside the guest, you’re done.
 
-If the codec won’t fit in M4A or the extracted file is still too large, try a separate MP3. This example assumes the selected stream already contains everyone you need.
+## If each track has a different person
+
+Listen to both tracks separately first. If one is a complete mix and you add the microphone again, the host may sound twice as loud or slightly delayed.
+
+For two tracks that start together and carry opposite sides of the call, try this [audio mix](https://ffmpeg.org/ffmpeg-filters.html#amix).
 
 ```sh
-ffmpeg -n -i review.mp4 -map 0:a:0 -vn -ac 1 -c:a libmp3lame -b:a 64k review-small.mp3
+ffmpeg -n -i review.mp4 -filter_complex "[0:a:0][0:a:1]amix=inputs=2:duration=longest[mix]" -map "[mix]" -vn -c:a aac combined.m4a
 ```
 
-At 64 kilobits per second, two hours of encoded audio comes to about 57.6 MB before overhead. Listen to the actual file before deciding whether it sounds good enough.
+`duration=longest` keeps the end of the longer track. Listen near the start and again near the end. If answers begin before the questions finish, check the originals for a timing offset. Mixing alone won’t line the voices up.
 
-## Before you upload
+If ffprobe showed a single stereo stream, skip this command. Listen through headphones, one side at a time. A guest who only comes through the right ear is already in the file. Keep that stereo original in case you need to check who spoke later.
 
-- Play a quiet exchange, a name or number, and the final sentence. Can you still hear both sides?
-- Check that the new file opens independently. Run ffprobe without `-select_streams a` to inspect every stream.
-- Check the file size. MeetMind applies its 100 MB upload limit before [server-side compression](/blog/speech-to-text-audio-preprocessing-guide).
-- Confirm you have permission to share the conversation. Removing the screen share leaves every spoken detail in the file.
+## If the audio is still too large to upload
 
-If you already have a clear audio file that fits, start with that. Another conversion can make a quiet name harder to hear.
+MeetMind checks the original upload against a 100 MB limit before the server can compress it. If the complete conversation is in `review-audio.m4a`, try a smaller mono copy. Substitute `combined.m4a` if you mixed the tracks.
+
+```sh
+ffmpeg -n -i review-audio.m4a -vn -ac 1 -c:a libmp3lame -b:a 64k review-small.mp3
+```
+
+Two hours at 64 kbps works out to about 57.6 MB before overhead. Check the file size and listen to the quietest reply. A smaller file helps only if you can still hear the words.
+
+For a recording with both voices present but a poor transcript, check the [sample rate, bitrate and channels](/blog/speech-to-text-audio-preprocessing-guide) before converting it again. If you can hear the reply clearly and the notes credit it to the interviewer, that’s a [speaker identification problem](/blog/multi-speaker-diarization-challenges-solutions).

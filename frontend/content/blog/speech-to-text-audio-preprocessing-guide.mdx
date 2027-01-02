@@ -1,12 +1,12 @@
 ---
-title: "What the MeetMind FFmpeg command does to your recording"
-seoTitle: "FFmpeg bitrate and sample rate in MeetMind AI"
-description: "Read the conversion flags, check the file size boundary and inspect the resulting audio without confusing 16 kbps with 16 kHz."
-seoDescription: "Read the conversion flags, check the file size boundary and inspect the resulting audio without confusing 16 kbps with 16 kHz."
+title: "What sample rate should you use for speech recognition?"
+seoTitle: "How to choose a sample rate for speech recognition"
+description: "A 48 kHz recording went through FFmpeg with the option 16k and came out at 48 kHz. Here’s what that flag changed and how to check your own audio."
+seoDescription: "Choose a sample rate for transcription, inspect channels with ffprobe and see why an MP3 encoded with a 16k target came out at 32 kbps."
 slug: "speech-to-text-audio-preprocessing-guide"
 author: "Abhishek"
 publishedAt: "2026-08-28T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2027-01-02T00:00:00Z"
 tags: ["Speech-to-Text", "Audio Processing", "FFmpeg", "Whisper", "Acoustics"]
 category: "Engineering"
 coverImage: "/images/blog/faster-whisper-explained.jpg"
@@ -16,44 +16,65 @@ draft: false
 canonical: ""
 ---
 
-There’s an easy mistake to make when reading the audio conversion command in MeetMind. The number `16k` appears beside an audio option. Which property of the file does it control?
+If a transcription service accepts your recording as it is, start with the original. A clear 48 kHz interview can stay at 48 kHz. If a tool specifically asks for 16 kHz mono audio, make a separate copy and check it before you upload.
 
-Here’s what the server runs when it decides to convert an upload, with example filenames substituted. Use an unused output path if you try this locally. The server uses a temporary working path and `-y` allows overwriting.
+The distinction matters when someone sends you an FFmpeg command with `16k` in it. Look one word to the left. The option there tells you what the number measures.
 
-```sh
-ffmpeg -y -i input.mov -vn -ac 1 -b:a 16k input.mov_compressed.mp3
-```
+## Sample rate, bitrate and channels
 
-## Three settings people often mix up
-
-| Option | Meaning | Field in ffprobe |
+| FFmpeg option | What it asks for | What to read in ffprobe |
 | --- | --- | --- |
-| `-ac 1` | Mix to one audio channel | `channels` |
-| `-b:a 16k` | Target 16,000 bits of encoded audio per second | `bit_rate` |
-| `-ar 16000` | Request 16,000 audio samples per second | `sample_rate` |
+| `-ar 16000` | 16,000 samples per second per channel | `sample_rate` |
+| `-b:a 16k` | An audio bitrate of 16,000 bits per second | `bit_rate` |
+| `-ac 1` | One channel of audio | `channels` |
 
-Only the first two appear in the command. FFmpeg and its encoder choose a compatible sample rate. The `-vn` flag leaves out video. There’s no explicit noise reduction, loudness filter or silence removal here.
+A phone recording made at 8 kHz can be converted to 16 kHz. The extra samples won’t bring back sounds the microphone missed. And if the recorder put each speaker on a separate channel, mixing down to mono gives up that separation. Keep a copy with both channels.
 
-Read the [FFmpeg audio options](https://ffmpeg.org/ffmpeg.html#Audio-Options) and inspect the output with [ffprobe](https://ffmpeg.org/ffprobe.html).
+## A ten-second test with two different MP3 files
+
+MeetMind uses the following audio options when a recording needs conversion. The local example uses `-n` to protect existing files. The server uses `-y` for its own temporary output.
 
 ```sh
-ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,channels,sample_rate,bit_rate:format=duration,size -of json input.mov_compressed.mp3
+ffmpeg -n -i input.mov -vn -ac 1 -b:a 16k copy.mp3
 ```
 
-One hour at the target bitrate works out to 16,000 × 3,600 ÷ 8, or 7,200,000 bytes before overhead. The size alone won’t tell you the sample rate.
+For the second file, the only change to the audio settings is an explicit sample rate.
 
-## Which files go through FFmpeg?
+```sh
+ffmpeg -n -i input.mov -vn -ac 1 -ar 16000 -b:a 16k forced.mp3
+```
 
-After the original passes the upload checks, the transcription service looks at the extension and size. Both have to qualify to bypass conversion.
+Both commands ran on the same ten-second test tone. The MOV contained stereo PCM audio at 48 kHz. Here’s what [ffprobe](https://ffmpeg.org/ffprobe.html) reported.
 
-In a local check of the routing code, a 23 MiB WAV went straight through. A 24 MiB WAV triggered conversion. A 12 MiB MP4 skipped conversion while a 12 MiB MOV triggered it. One MiB is 1,048,576 bytes.
+| Output | Channels | Sample rate | Reported bitrate | File size |
+| --- | ---: | ---: | ---: | ---: |
+| `copy.mp3` | 1 | 48,000 Hz | 32 kbps | 40,455 bytes |
+| `forced.mp3` | 1 | 16,000 Hz | 16 kbps | 20,475 bytes |
 
-The check used blank files sized to exercise those branches and intercepted the FFmpeg call. It tested the choice of command, without measuring audio quality or conversion speed.
+The first MP3 came out at twice the requested bitrate. Both FFmpeg 7.1 from `imageio-ffmpeg` 0.6.0 and a separate FFmpeg 9.0.1 build gave these results on Windows. Another encoder or input can behave differently. A test tone tells you what happened to the file settings. You’ll need speech to judge whether a quiet surname survived.
 
-If conversion fails, the service tries the original file. That request can still fail. If you need to exclude video, [extract the audio yourself](/blog/audio-preprocessing-speech-to-text) first.
+Run this on each output, changing the last filename.
 
-## Compare the recording by ear
+```sh
+ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,channels,sample_rate,bit_rate:format=duration,size -of json copy.mp3
+```
 
-Pick a passage with a product name, a quiet reply and a number. Write down what you hear in the original. Play the same passage in the MP3 at a similar volume. Check the words one by one.
+If your tool needs 16 kHz mono WAV, you can skip the MP3 step. This command uses the first audio stream. [Check which track contains the conversation](/blog/audio-preprocessing-speech-to-text) before choosing it.
 
-If a name disappears after conversion, keep the original as your reference. If both copies sound clear but the transcript spells the name incorrectly, try the [paired transcription test](/blog/whisper-vs-deepgram-benchmark) with the same file for both runs.
+```sh
+ffmpeg -n -i input.mov -map 0:a:0 -vn -ac 1 -ar 16000 -c:a pcm_s16le speech.wav
+```
+
+To try the WAV locally, put `speech.wav` in the same folder as the [Faster Whisper Python script](/blog/faster-whisper-explained) and replace `interview.wav` in the script with your filename.
+
+## What should you send to Deepgram?
+
+If you’re calling the API yourself, [Deepgram’s sample rate guide](https://developers.deepgram.com/docs/sample-rate) draws a useful distinction. A file such as a WAV carries information about its audio format. Leave out the `encoding` and `sample_rate` parameters for that kind of input. When sending raw PCM without a header, supply the actual encoding and sample rate of the bytes you send.
+
+## When does MeetMind convert a recording?
+
+The upload size check comes first. Once a file passes that check, the transcription service looks at both the extension and the size. For example, a WAV under 24 MiB skips conversion. A WAV of exactly 24 MiB takes the conversion path. A MOV takes that path even at 12 MiB. One MiB is 1,048,576 bytes.
+
+If conversion fails, the service tries the original file. To keep the screen share out of the upload, extract the audio on your computer first.
+
+For a final check, listen to a sentence with a number in it. If you hear “fifteen” clearly in both copies but the transcript says “fifty”, use the same clip for a [transcription accuracy test](/blog/whisper-vs-deepgram-benchmark) before you change another setting.

@@ -1,12 +1,12 @@
 ---
-title: "How to time a faster-whisper transcription properly"
-description: "Measure model loading and transcription separately, catch a common Python timing mistake and compare settings on the same recording."
+title: "What is Faster Whisper? A Python walkthrough and a CPU speed test"
+description: "Two voices read the same sentence. Faster Whisper got the date right both times, but one version turned Priya into PREA. Here’s how to check the timing and the words."
 slug: "faster-whisper-explained"
-seoTitle: "Benchmark faster-whisper on your own computer"
-seoDescription: "Measure model loading and transcription separately, catch a common Python timing mistake and compare settings on the same recording."
+seoTitle: "How to install and time Faster Whisper in Python"
+seoDescription: "Install faster-whisper, transcribe an audio file in Python and measure a complete run. Compare three CPU timings and a name the model got wrong."
 author: "Abhishek"
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2027-01-02T00:00:00Z"
 tags: ["Faster Whisper", "ASR", "Deep Learning", "Speech Recognition", "CTranslate2", "Performance"]
 category: "Technology"
 coverImage: "/images/blog/faster-whisper-explained.png"
@@ -17,45 +17,75 @@ featured: false
 draft: false
 ---
 
-Imagine a Python script reporting that it transcribed a half-hour interview in a fraction of a second. Then you try to print the first line and the laptop fans spin up. What did the timer actually measure?
+Faster Whisper is a Python package that runs Whisper speech recognition models through [CTranslate2](https://github.com/SYSTRAN/faster-whisper). Give it an audio file and it returns the text in short sections, each with a start and end time. Once you have the model files, you can run it locally.
 
-The [faster-whisper project](https://github.com/SYSTRAN/faster-whisper) returns transcript segments through a Python generator. Calling `transcribe` can do some work up front, but the decoder still has work to do as you request each segment. Stop the clock before you read them and you’ll miss much of the run.
+On one test, a stopwatch around `transcribe()` showed **0.29 seconds**. Getting the last word of the transcript took **5.13 seconds** from the same starting point. The difference comes down to where you stop the clock.
 
-## Measure a complete pass
+## Install faster-whisper and transcribe a file
 
-This example is for a separate local Python environment with faster-whisper installed. Use a recording you’re allowed to process and change the filename to match. The first run may download the model, so time that step separately.
+These commands use Python 3.11 on Windows. Open PowerShell in a spare folder and put a short English recording there as `interview.wav`. Pick something you have permission to use. A clip with a name and a change of plan makes a good first test.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install faster-whisper==1.2.1
+```
+
+Save the following as `transcribe.py` in the same folder. The first run may download the `small` model. If you want to compare setup times, record which runs used a cached copy.
 
 ```python
 from time import perf_counter
 from faster_whisper import WhisperModel
 
 start = perf_counter()
-model = WhisperModel("small", device="cpu", compute_type="int8")
-ready = perf_counter()
+model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+print("Model setup (s)", round(perf_counter() - start, 2))
 
-segments, info = model.transcribe("interview.wav", beam_size=5)
-rows = list(segments)
-done = perf_counter()
-
-print("Model setup in seconds", round(ready - start, 2))
-print("Transcription in seconds", round(done - ready, 2))
-print("Segments", len(rows))
-if info.duration > 0:
-    print("Real-time factor", round((done - ready) / info.duration, 3))
+for run in range(1, 4):
+    begin = perf_counter()
+    segments, info = model.transcribe("interview.wav", language="en", beam_size=5)
+    returned = perf_counter()
+    text = "".join(segment.text for segment in segments).strip()
+    done = perf_counter()
+    print("Run", run, "Audio (s)", round(info.duration, 2))
+    print("Call returned (s)", round(returned - begin, 2))
+    print("Full transcript (s)", round(done - begin, 2))
+    print(text)
 ```
 
-The line that matters is `rows = list(segments)`. It consumes the generator before the final clock reading. For a long archive, you can count the segments in a loop and discard each one as you go. If you also write a file inside that loop, include the writing time in your description of the result.
+Run it with the Python interpreter that has the package installed.
 
-Python’s [performance counter](https://docs.python.org/3/library/time.html#time.perf_counter) measures elapsed time between readings. Divide that time by the recording length in the same units to get the real-time factor. For example, a hypothetical 90-second run on 600 seconds of audio gives 0.15. That figure says nothing about whether the transcript got the names right.
+```powershell
+.\.venv\Scripts\python.exe transcribe.py
+```
 
-## Compare one setting at a time
+The loop runs the same clip three times. For a long recording, change `range(1, 4)` to `range(1, 2)` for a single pass.
 
-The project runs Whisper models through CTranslate2. One choice is how it represents the model’s numbers during inference. The example requests 8-bit integer computation on a CPU. The [CTranslate2 quantization guide](https://opennmt.net/CTranslate2/quantization.html) explains which choices are supported and when the runtime converts weights to another type.
+## Where the missing seconds went
 
-For a useful comparison, keep the recording, model, language choice and beam size fixed. Repeat the timed portion with the model already loaded. Record your processor, software versions, setup time and several run times. If the first measurement is much slower, keep it in the log and explain which runs reused the model.
+`segments` is a Python generator. The call returns before the decoder has finished. Reading each segment in the `join` line makes the decoder finish its work. Both readings below start just before the call, so **don’t add the two columns together**.
 
-Then listen to one difficult passage and [score the same words](/blog/meetmind-transcription-testing-methodology) under each setting. When trying `vad_filter=True`, check the quiet reply after a long pause. You’ll want to know if the faster run missed it.
+| Run | Call returned | Full transcript ready |
+| --- | ---: | ---: |
+| 1 | 0.29 s | 5.13 s |
+| 2 | 0.12 s | 4.68 s |
+| 3 | 0.14 s | 4.69 s |
 
-## How this differs from a MeetMind upload
+The input was 15.51 seconds of synthetic English speech from Microsoft Zira Desktop. The test used an AMD Ryzen 5 7535HS, four CPU threads, Python 3.11.9, faster-whisper 1.2.1 and CTranslate2 4.8.0. Loading the cached model took a separate 2.93 seconds. All three passes reused it.
 
-MeetMind sends uploaded recordings to hosted transcription services. Its Fast option requests Whisper through Groq first. It doesn’t run this Python example on your laptop. A local result excludes the upload, service wait and summary generation that can affect [time to finished meeting notes](/blog/real-time-vs-batch-transcription).
+For a quick speed check, divide transcription time by audio duration. The second pass took about 0.30 seconds per second of audio. A long interview with pauses, different voices and background noise deserves its own timing.
+
+## Try a name you can spell
+
+Here’s the test script. You can read it aloud and substitute a colleague’s first name.
+
+> Can you send the quote for forty seats on Monday? Actually, make that Tuesday. We still need to check the cancellation terms. Priya will call the supplier after lunch. Please hold the order until we hear back.
+
+The Zira transcript said “PREA will call the supplier after lunch.” A second synthetic reading with FFmpeg’s Flite `slt` voice produced “Priya”. Both kept the correction to Tuesday. If you were looking for Priya’s calls by searching the transcript, the first version would be easy to miss.
+
+## What to change for an NVIDIA GPU
+
+On a compatible CUDA setup, try `WhisperModel("small", device="cuda", compute_type="float16")` in place of the CPU line. Check the project’s [GPU requirements](https://github.com/SYSTRAN/faster-whisper#gpu) and [supported compute types](https://opennmt.net/CTranslate2/quantization.html) first. The timings above cover the CPU only.
+
+Keep the file, model and beam size fixed. Use the same [review sheet](/blog/meetmind-transcription-testing-methodology) for names and dates on each pass. If the harder question is who agreed to send the quote, the [Whisper and Deepgram comparison](/blog/whisper-vs-deepgram-benchmark) includes a speaker test.
+
+MeetMind’s Fast mode requests hosted Whisper transcription through Groq first. If you care about [how soon the team gets the notes](/blog/real-time-vs-batch-transcription), start your stopwatch when you choose the file. Stop it when the summary appears. That covers the upload and summary generation as well as the transcription.

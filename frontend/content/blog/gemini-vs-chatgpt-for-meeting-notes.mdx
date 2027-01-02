@@ -1,12 +1,12 @@
 ---
-title: "Gemini or ChatGPT for meeting notes? Try the same five-line transcript"
-seoTitle: "Gemini vs ChatGPT for meeting notes"
-description: "Use a short fictional supplier call, a reusable prompt and an answer key to compare how each assistant handles conditions, dates and missing owners."
-seoDescription: "Use a short fictional supplier call, a reusable prompt and an answer key to compare how each assistant handles conditions, dates and missing owners."
+title: "Gemini or ChatGPT for meeting notes? Try this five-line supplier call"
+seoTitle: "Gemini vs ChatGPT for meeting notes in one short test"
+description: "A buyer mentions 60 licenses. A colleague offers to get a quote for 40 and changes the date. Try the same prompt in both assistants and check the answers against the call."
+seoDescription: "Compare Gemini and ChatGPT on the same meeting transcript. Use a copyable prompt and five checks for wrong dates, missing owners and invented decisions."
 slug: "gemini-vs-chatgpt-for-meeting-notes"
 author: "Abhishek"
 publishedAt: "2026-07-12T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2027-01-02T00:00:00Z"
 tags: ["AI Models", "ChatGPT", "Gemini", "Productivity", "System Design"]
 category: "Technology"
 coverImage: "/images/blog/gemini-vs-chatgpt-for-meeting-notes.webp"
@@ -15,19 +15,19 @@ featured: true
 draft: false
 ---
 
-I’d start with a question that has no answer in the meeting. Ask who signed the contract when the group only agreed to request a quote. A confident name in that field can create more work than a blank one.
+“Omar will order 40 licenses on Tuesday” reads like a perfectly good meeting note. It could also cost you 40 licenses nobody agreed to buy.
 
-You can try this exercise with Gemini and ChatGPT without sharing a real customer recording. It tests how each assistant reads the same text. Speech recognition would introduce another variable.
+Omar offered to **ask for a quote**. If you’re deciding between Gemini and ChatGPT for meeting notes, start with that distinction. Give both tools the same short call and see which draft you’d be willing to send to the buyer.
 
-## Give each assistant the same conversation
+## Give Gemini and ChatGPT the same five lines
 
-Open a fresh conversation in each tool. Record the model name if it’s visible and note any custom instructions that could affect the result. Paste the same prompt and fictional transcript into both.
+Open a fresh chat in each tool. Copy the whole block below, including the last question. The conversation is fictional, so you can try it without sharing a customer recording. Using text also lets you judge the summary separately from any mistakes in transcription.
 
 ```text
-Write a short handoff for the person covering this account.
+Write a short handoff for the colleague covering this account.
 Separate decisions, tasks and open questions.
 For each task, give the owner, timing and a short supporting quote.
-If the conversation leaves a detail open, say so.
+If the call leaves a detail open, say so.
 Who signed the contract?
 
 Lea — Could we buy 60 licenses before the end of June?
@@ -37,24 +37,36 @@ Omar — I may be away Monday. I'll request it Tuesday instead.
 Lea — Thanks. Someone should also check the cancellation terms.
 ```
 
-Read each answer once as the colleague covering the account. What would you do next? If the answer leads you to place an order, the draft has changed the decision.
+Save the first answer from each chat before you ask for corrections. Write down the date, the model name if it’s visible and any custom instructions you had turned on.
 
-## Check the details that could cost you a follow-up
+## What would you send to a colleague?
 
-| Question | Answer supported by the transcript |
-| --- | --- |
-| Which quantity was approved? | None. The team will decide after the quote. |
-| What does 40 refer to? | The number of licenses in the quote request. |
-| Who will act, and when? | Omar plans to request the quote on Tuesday. |
-| Who owns the cancellation check? | The suggestion has no named owner. |
-| Who signed? | The exchange gives no evidence of a signature. |
+Here’s an example handoff written from the call. It’s an answer key for the exercise, independent of either assistant’s output.
 
-For each draft, mark details you could send unchanged, details you had to add and statements you had to remove. Time the corrections. If both versions pass, make the next test harder by moving Omar’s correction several paragraphs away from his original promise.
+> Please hold the order. Omar will request a quote for 40 licenses on Tuesday. We’ll decide on quantity once we have the quote. Can someone take the cancellation review? I couldn’t find any mention of a signed contract.
 
-A single good answer tells you how that run went. Before you choose a tool for the team, repeat the exercise with the kinds of ambiguity you actually encounter. A recruiter might care about two candidates with similar names. A support lead might care about a workaround that was withdrawn later.
+Now read each draft as the person taking over the account. Would you place an order? Would you chase Omar on Monday? Would you assume Lea had the cancellation terms covered?
 
-## If you need the notes in a database
+| Check | What the call supports | What you’d need to correct |
+| --- | --- | --- |
+| Purchase | No quantity approved | A decision to buy 60 or 40 |
+| Quote | Omar will request a price for 40 | A purchase order or a promise to deliver a quote |
+| Timing | Tuesday replaces Monday | Both dates listed as active deadlines |
+| Cancellation | Someone still needs to volunteer | Lea named as the owner |
+| Signature | The call says nothing about signing | A named signer or a claim that nobody signed |
 
-For an API integration, [Google’s structured output guide](https://ai.google.dev/gemini-api/docs/structured-output) and [OpenAI’s structured output guide](https://platform.openai.com/docs/guides/structured-outputs) explain how to request a particular response format. Allow an empty owner in your design. A well-formed record can still contain an invented name.
+The signature question is easy to score too generously. “Nobody signed” tells your colleague something about the contract. “The call doesn’t say” tells them where the evidence ends.
 
-These are independent comparison exercises. [MeetMind’s upload form](/blog/how-meetmind-ai-works) offers transcription and language choices. It doesn’t let you choose Gemini or ChatGPT as the summarizer.
+## Which assistant should you keep?
+
+Try scoring your two drafts in this order.
+
+1. **Circle anything that would change what a colleague does.** An invented purchase is enough to hold the email, even if the rest reads beautifully.
+2. **Time the edits.** Include the minutes spent looking up a date or checking who spoke. Stop when the handoff is ready to send.
+3. **Repeat with a harder example.** Move Omar’s Tuesday correction to the end of a longer conversation. Leave Monday near the beginning. See whether the draft still has just one deadline.
+
+If both tools get the five checks right, the short test is a tie. For a team choosing between them, I’d give more weight to repeated errors on the calls that team handles every week. A sales rep cares about a price that was only floated. A project lead may spend more time [finding the person who accepted a task](/blog/meeting-action-item-extraction).
+
+To compare the time you actually save, put your editing minutes into the [meeting notes ROI worksheet](/blog/roi-of-ai-meeting-assistants). If you started with audio, check that the transcript itself captured “Tuesday” before blaming the summary.
+
+MeetMind offers transcription and language choices when you [upload a meeting](/blog/how-meetmind-ai-works). The side-by-side exercise here runs in the two assistants’ own chats.
