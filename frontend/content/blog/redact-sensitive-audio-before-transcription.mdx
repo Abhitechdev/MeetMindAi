@@ -1,0 +1,83 @@
+---
+title: "How to redact sensitive audio before you upload a meeting recording"
+seoTitle: "How to redact a meeting recording before AI transcription"
+description: "A caller reads out a private number, then someone repeats it. Make a review copy with silence in the right places and check what the file still contains."
+seoDescription: "Mute a sensitive passage in a WAV file with FFmpeg, keep the timestamps intact and check both channels before sharing the recording for transcription."
+slug: "redact-sensitive-audio-before-transcription"
+author: "Abhishek"
+publishedAt: "2027-01-02T00:00:00Z"
+tags: ["Privacy","Audio Processing","FFmpeg","Transcription"]
+category: "Security"
+coverImage: "/images/blog/local-ai-privacy.png"
+coverImageAlt: "A padlock framed by the waveform of an audio recording."
+featured: false
+draft: false
+---
+
+A caller reads out a private reference number. The agent repeats the last four digits to check them. You remember the first mention and cut it out. The second one survives in the clip you send for transcription.
+
+If the number must stay off an outside service, make a review copy on your own computer **before you upload anything**. A tool that hides digits in a finished transcript may have already received the original audio. MeetMind’s upload flow can send recordings to a transcription provider. It has no automatic step that removes private speech before sending the file.
+
+## Decide what the listener actually needs
+
+Suppose a trainer wants to hear how the agent handled a delayed delivery. Can you share a short, approved excerpt that begins after the account check? That may be easier to verify than a full call with several gaps.
+
+Sometimes the trainer has a list of moments to review, such as “listen to the explanation at 04:10.” Cutting out four seconds near the beginning moves every later reference. Replacing the passage with silence keeps those positions useful.
+
+For the example below, imagine a practice call with these timings.
+
+| Time from the start | What you hear |
+| --- | --- |
+| 00:10 | The agent asks for the reference. |
+| 00:12.4 | The caller starts reading the number. |
+| 00:14.9 | The agent reads back part of it. |
+| 00:15.6 | The caller confirms the digits. |
+| 00:17 | The agent explains the delay. |
+
+Muting from second 12 through second 16 covers both speakers with a little room on either side. Use your own timings. If a voice starts earlier than you thought, widen the gap and listen again.
+
+## Make a separate WAV file with FFmpeg
+
+Start with a disposable practice recording. The command assumes a WAV called `call.wav` with one audio stream, mono or stereo, starting at zero. If your source is a screen recording with several tracks, [find the conversation you need](/blog/audio-preprocessing-speech-to-text) first. This example outputs audio only.
+
+Run this in the folder containing the practice file. Keep the quotation marks and backslashes as shown.
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```sh
+ffmpeg -n -i call.wav -map 0:a:0 -map_metadata -1 -map_metadata:s:a -1 -map_chapters -1 -af "aeval=if(between(t\,12\,16)\,0\,val(ch)):c=same" -c:a pcm_s16le review.wav
+```
+
+</div>
+
+Here’s what to change for a different passage. In `between(t\,12\,16)`, replace `12` and `16` with the start and end in seconds. For a gap from 01:08 to 01:13, use `68` and `73`. The clock starts at the beginning of the file you’re editing.
+
+The [FFmpeg aeval filter](https://ffmpeg.org/ffmpeg-filters.html#aeval) writes zero for each channel during the selected interval and keeps that channel’s signal elsewhere. Both people go quiet, even if their voices are on opposite sides of a stereo recording.
+
+The command selects the first audio stream, disables automatic copying of global and audio stream metadata, and skips chapters. The output is a new 16-bit PCM WAV. The `-n` flag stops FFmpeg if `review.wav` already exists. For another attempt, choose a fresh filename so you can tell the versions apart.
+
+## Check what survived the edit
+
+Play the exported file in a separate player. Start a few seconds before the gap and continue through the first complete sentence afterward. For stereo audio, listen to the left and right channels separately. If anyone says the number again later, the first edit won’t catch it.
+
+Use [ffprobe](https://ffmpeg.org/ffprobe.html) to inspect the new file.
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```sh
+ffprobe -v error -show_entries stream=index,codec_name,channels,sample_rate:format=duration:format_tags -of json review.wav
+```
+
+</div>
+
+Check the duration, channel count and listed file tags. Look at the filename too. A customer name in the filename can undo some of the care you took with the audio.
+
+To check the command, we used two 20-second test tones at 48 kHz, one mono and one stereo, with FFmpeg 9.0.1. Both outputs were still 20 seconds long. Every sample checked from second 12 up to second 16 was zero on every channel. The input title was gone, though the output still had an encoder tag.
+
+That test checks the edit. Only someone familiar with the conversation can tell whether the passage you selected included every sensitive detail.
+
+## Before you share the copy
+
+Ask a colleague who is allowed to hear the material to review the copy if you’re unsure. Could they identify the caller from the street name, the order details or a distinctive incident elsewhere in the recording? If the remaining speech gives too much away, use a fictional reenactment for training instead.
+
+Check that the upload picker shows the reviewed filename. If the original has already been shared, editing a local copy won’t change earlier uploads, downloads or notes. Use the [meeting data retention checklist](/blog/data-privacy-ai-meetings-guide) to find those copies. For team use, agree on [which recordings may leave the organization](/blog/ai-meeting-security-compliance-guide) before the next call.

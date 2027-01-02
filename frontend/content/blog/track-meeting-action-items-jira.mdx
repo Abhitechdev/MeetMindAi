@@ -1,0 +1,110 @@
+---
+title: "How to track meeting action items in Jira before the next call"
+seoTitle: "Track meeting action items in Jira with three JQL filters"
+description: "Friday’s review starts in ten minutes. Find last week’s open promises, the work nobody took and the deadlines that slipped, even when tickets have changed hands."
+seoDescription: "Use three Jira Cloud JQL searches to find open, unassigned and overdue meeting action items. Try them against a small example and save a weekly review filter."
+slug: "track-meeting-action-items-jira"
+author: "Abhishek"
+publishedAt: "2027-01-02T00:00:00Z"
+tags: ["Jira","Action Items","JQL","Project Management"]
+category: "Productivity"
+coverImage: "/images/blog/meeting-action-items.png"
+coverImageAlt: "Illustrated action list with assignees and due dates."
+featured: false
+draft: false
+---
+
+“I think we opened a ticket for that.”
+
+You search Jira for the phrase in last week’s minutes and get nothing. A teammate remembers the work and sends the link. The ticket exists. Someone rewrote its summary on Tuesday.
+
+A shared label gives you a way back to the work after the title changes. For a recurring review, use the same label each week. That way a promise from three Fridays ago stays on the list until someone deals with it.
+
+## Set up a list you can trust
+
+Suppose your team runs a Friday review for a support product. The example below uses Jira Cloud, a project key of `HELP` and a label called `friday-review`. Replace both values with your own.
+
+Start with the last set of meeting notes. For each agreed action, find the existing ticket or [write a new one from the conversation](/blog/automated-meeting-workflows-jira-linear). Add the label and put the ticket key beside the action in your working notes.
+
+If the team only discussed an idea, leave it in the notes until someone confirms the next step. If the team agreed the work needs doing but nobody took it, keep that gap visible. Assigning it to the person who wrote the minutes can hide the very problem you want to find.
+
+MeetMind can supply a draft action list. Adding the label, choosing the assignee and saving the searches below all happen in Jira.
+
+## Three searches to run before the meeting
+
+Open advanced search in Jira Cloud and use JQL, Jira’s query language. Try each block as a separate search. The examples assume your team uses the Labels field and that completed work belongs to the Done status category.
+
+### 1. What did we carry over?
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```text
+project = HELP AND labels = "friday-review"
+AND statusCategory != Done
+ORDER BY due ASC, key ASC
+```
+
+</div>
+
+Keep this as the main list. There’s no creation date cutoff. A task opened a month ago and brought back to the meeting yesterday still belongs here. Using a status category also lets the search cover several open stages, such as waiting for a customer or waiting for review.
+
+Display the key, summary, assignee, due date and status together. Save the search as a filter you’ll recognize next Friday.
+
+### 2. What has no owner or no due date?
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```text
+project = HELP AND labels = "friday-review"
+AND statusCategory != Done
+AND (assignee IS EMPTY OR due IS EMPTY)
+ORDER BY key ASC
+```
+
+</div>
+
+The parentheses matter. They keep both kinds of missing information inside the same project and label. A ticket can have an owner and still need a conversation about timing.
+
+Some teams leave the due date blank on purpose. Ask whether the team needs a delivery date or simply a date to check back. Putting Friday in every empty box makes next week’s overdue list harder to trust.
+
+If your project automatically assigns new work to a lead, the assignee field may already contain a name. Check the [words that established ownership](/blog/meeting-action-item-extraction) before treating that name as a commitment.
+
+### 3. Which deadlines have passed?
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```text
+project = HELP AND labels = "friday-review"
+AND statusCategory != Done
+AND due < startOfDay()
+ORDER BY due ASC
+```
+
+</div>
+
+This catches open work due before today. An item due today stays off the overdue list. A blank due date also stays off it, which is why the second search is useful. If a teammate sees a different result around midnight, check the date and time zone each of you is using.
+
+Atlassian documents the [JQL fields and operators](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) and the [startOfDay function](https://support.atlassian.com/jira-software-cloud/docs/jql-functions/).
+
+## Check the filters against a Friday example
+
+These are fictional tickets from an [AI product release review](/blog/ai-product-development-meeting-agenda). Assume all four have the label and today is Friday.
+
+| Ticket | Owner | Due | Status |
+| --- | --- | --- | --- |
+| HELP-41 Check missing account IDs | Ravi | Thursday | In progress |
+| HELP-42 Try two requests on one order | Leena | Friday | To do |
+| HELP-43 Review rejected suggestions | Unassigned | Empty | To do |
+| HELP-44 Prepare sample tickets | Ravi | Wednesday | Done |
+
+The first search should return 41, 42 and 43. The second should return only 43. The overdue search should return only 41. Ticket 44 has an old due date, but the work is finished.
+
+If your filter comes back empty, look up one known ticket by key. Check its project, labels and status category. If you can’t open that ticket, ask a project administrator whether you have access. An empty result alone doesn’t tell you that the team finished everything.
+
+## What to say on the call
+
+Start with the question that needs a person in the room.
+
+> Who can take HELP-43? Ravi, what’s blocking the account check on HELP-41? Leena, do you still expect to finish HELP-42 today?
+
+Suppose Ravi says he’s waiting for a set of test accounts. Add that detail to HELP-41. If Leena agrees to supply them by Monday, record her part too. Next Friday you can ask “Did the accounts arrive?” instead of trying to remember what “blocked” meant.

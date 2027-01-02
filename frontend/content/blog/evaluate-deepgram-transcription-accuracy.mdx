@@ -1,0 +1,82 @@
+---
+title: "How to evaluate Deepgram transcription accuracy on your own calls"
+seoTitle: "How to check Deepgram transcription accuracy with WER"
+description: "Two transcripts can score 10% word error and leave you with very different plans for Friday. Here’s how to score the words and catch the mistake that matters."
+seoDescription: "Measure word error rate on a call, find words worth replaying in a Deepgram JSON response and check names, dates and speaker labels separately."
+slug: "evaluate-deepgram-transcription-accuracy"
+author: "Abhishek"
+publishedAt: "2027-01-02T00:00:00Z"
+tags: ["Deepgram","Transcription","Word Error Rate","Speech-to-Text"]
+category: "Engineering"
+coverImage: "/images/blog/ai-in-business-communication.png"
+coverImageAlt: "Illustration of a transcript beside meeting notes and a chat panel."
+featured: false
+draft: false
+---
+
+A customer says, “We can ship the blue cases to Pune on Friday.”
+
+One transcript drops “the”. Another changes “Friday” to “Thursday”. Both have the same word error rate. Only one of them might put a driver at the warehouse a day early.
+
+If you’re evaluating Deepgram on your own calls, start with a short recording you can check by ear. Give it two scores. Count how many words need correcting, then count how many corrections would change what someone does next.
+
+## Make a reference before you read the transcript
+
+Pick a minute or two that includes an exchange you care about. For a shipping team, that might be a destination, a quantity and a promise about delivery. Use a recording you have permission to process.
+
+Listen once and type what you hear. On a second pass, check names against the order or a customer list you’re allowed to use. If two people talk over each other and you can’t make out a phrase, mark the time. Ask a colleague to listen before including that phrase in the score.
+
+Decide how you’ll handle numbers. If “twenty” and “20” mean the same thing for this test, write them the same way on both sides. Keep “twenty” and “twelve” distinct. Ignore punctuation and capitalization for the word count. You can still check whether the delivery date looks right on the finished order.
+
+## Score the words by hand
+
+Here are two invented transcripts of that ten-word sentence. Neither is a recorded Deepgram result.
+
+| Version | Text | Error |
+| --- | --- | --- |
+| Reference | We can ship the blue cases to Pune on Friday | None |
+| A | We can ship blue cases to Pune on Friday | One deletion |
+| B | We can ship the blue cases to Pune on Thursday | One substitution |
+
+To calculate **word error rate (WER)**, add substitutions, deletions and insertions, then divide by the number of words in the reference. An extra “blue” would count as an insertion. The [Hugging Face guide to speech recognition evaluation](https://huggingface.co/learn/audio-course/en/chapter5/evaluation) walks through the alignment behind that count.
+
+Each version has one error in ten words, or 10% WER. In the shipping log, A gets zero changes to the order and B gets one. Keeping both numbers makes it easier to explain why a team might reject a transcript that looks fine on paper.
+
+## Find the words Deepgram was unsure about
+
+If you have the original [pre-recorded API response](https://developers.deepgram.com/docs/pre-recorded-audio), save it locally as `response.json`. The first alternative for each channel can include a list of words with start times and confidence scores.
+
+This Python snippet prints up to five words per channel, starting with the lowest confidence. It reads the saved file on your computer. Run it somewhere you can keep the output private.
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```python
+import json
+from pathlib import Path
+
+data = json.loads(Path("response.json").read_text(encoding="utf-8"))
+for channel, result in enumerate(data["results"]["channels"]):
+    alternatives = result.get("alternatives", [])
+    if not alternatives:
+        continue
+    words = alternatives[0].get("words", [])
+    scored = [w for w in words if w.get("confidence") is not None]
+    for word in sorted(scored, key=lambda w: w["confidence"])[:5]:
+        print(channel, round(word["start"], 2), word["word"], word["confidence"])
+```
+
+</div>
+
+For example, a line reading `0 12.3 pune 0.74` would point to channel zero, 12.3 seconds into the recording. The last number is the word’s confidence score. Start playback a little earlier so you can hear the sentence.
+
+If the five results are all short connecting words, still look up “Pune” and “Friday”. A word missing entirely from the output can’t appear in that list.
+
+[Deepgram’s confidence guide](https://developers.deepgram.com/docs/confidence) explains why a high score on one recording can coexist with a transcription mistake. You need the reference to measure the actual errors.
+
+## What you can check in MeetMind
+
+MeetMind’s Meeting mode tries Deepgram first and can fall back to Groq. The saved transcript doesn’t give you the raw word-confidence list used above. If you can’t verify which service handled a run, label it “MeetMind Meeting mode” in your log. A provider comparison needs a confirmed provider for each run.
+
+There’s one more way a perfect transcript can mislead you. Suppose the warehouse manager says “We can ship” and the customer replies “We can wait.” Swapping their labels leaves every word intact. Use the [two-speaker exercise](/blog/whisper-vs-deepgram-benchmark) to check that handoff separately.
+
+For a second recording, pick a different microphone or room. Keep the [review sheet](/blog/meetmind-transcription-testing-methodology) beside the results so you can tell whether the same kinds of mistakes keep turning up.

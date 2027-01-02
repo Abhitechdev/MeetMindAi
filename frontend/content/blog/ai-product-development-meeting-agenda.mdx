@@ -1,0 +1,98 @@
+---
+title: "An AI product development meeting that ends with a release decision"
+seoTitle: "AI product development meeting agenda and decision template"
+description: "A support tool spots two similar complaints. Should it merge them? Use this 30-minute agenda to work through a mistake, set a boundary and record the release decision."
+seoDescription: "Run a 30-minute AI product development meeting with a sample agenda, three test cases and a release decision template your team can reuse."
+slug: "ai-product-development-meeting-agenda"
+author: "Abhishek"
+publishedAt: "2027-01-02T00:00:00Z"
+tags: ["Product Management","AI Evaluation","Meeting Agenda","Release Planning"]
+category: "Product Management"
+coverImage: "/images/blog/ai-productivity-tips.webp"
+coverImageAlt: "Illustration of a product team’s planning board with tasks and a timeline."
+featured: false
+draft: false
+---
+
+Two shoppers write to support on the same morning. Both say, “I paid twice and only got one confirmation.” The new AI feature puts the messages side by side and offers to close one as a duplicate.
+
+Someone in the room asks, “Are they the same shopper?”
+
+That’s a good place to begin an AI product development meeting. Put the two messages on screen, show the account and order details, and give the group one decision to make. **What, if anything, should the software be allowed to close on its own?**
+
+The support product and examples below are fictional. The agenda fits a team that already has a prototype and needs to decide who can try it next.
+
+## What to put in the invitation
+
+The person running the meeting can paste this into the calendar and change the last line to name the decision maker.
+
+> We have 30 minutes to decide whether duplicate detection can suggest a match, close a ticket automatically, or stay in testing.
+>
+> Please read the three ticket pairs before the call. Write down what you’d do with each pair before looking at the prototype’s answer.
+>
+> Bring one example where the wrong choice would create extra work for a customer. Meera will make the release decision and record what would change it.
+
+Invite someone who handles the tickets, someone who knows which fields the software receives and the person responsible for the release. A support agent can usually explain what happens when a case disappears from the queue. An engineer can check whether the model even saw the field that settled the question.
+
+If people still disagree about which customer problem they’re solving, go back to the [customer interview notes](/blog/ai-meeting-notes-for-product-managers) before scheduling a release review.
+
+## A 30-minute agenda for the release review
+
+| Time | Put this on screen | Leave with |
+| --- | --- | --- |
+| 0–4 min | One pair of complaints and the proposed action | A decision everyone can state in one sentence |
+| 4–12 min | The three cases below, one at a time | Where the team and prototype disagree |
+| 12–19 min | The first wrong match and the fields the model received | A rule the team can test |
+| 19–25 min | The agent’s screen after a bad suggestion | Who can catch the mistake and how |
+| 25–30 min | A blank decision note | Release scope, owner and next check |
+
+If the demo runs long, drop the second successful example. Keep the five minutes for the decision. That’s when “looks good” has to become a statement about what will happen to a real ticket.
+
+## Bring a pair that looks obvious and is wrong
+
+Use invented tickets for this exercise. Hide the last column until everyone has made a choice.
+
+| Pair | What the agent can see | Expected handling in this example |
+| --- | --- | --- |
+| A | Same account and order. The buyer sent the same complaint through chat and email. | Suggest a match for an agent to review. |
+| B | Identical wording, different customer accounts and orders. | Keep the tickets separate. |
+| C | Same account and order. One message reports a duplicate charge. The other asks to change the delivery address. | Keep both requests open. |
+
+Pair B is where the meeting gets interesting. Suppose the engineer shows that the prototype received only the message text. Asking it to compare account IDs in a longer prompt won’t help. It never received those IDs.
+
+The group could decide to check account IDs in the application before showing any suggestion. Then someone needs to answer the awkward case. What happens when an email arrives without an account ID? In this example the team chooses to leave it in the normal queue.
+
+Pair C gives support a different concern. An account match can rule out some bad suggestions, yet a single order can still have two problems. Ask the agent to show how they would dismiss a suggestion without losing either request.
+
+## Read the decision back before people leave
+
+Imagine the product lead says, “Let the agents try it on Monday.” Someone who joined late might hear approval for automatic closure. Give the group a chance to correct the wording while everyone is still there.
+
+> **Decision** — Run an internal trial with the support team. Agents can see suggestions and dismiss them. The feature cannot close tickets.
+>
+> **Before the trial** — Ravi will check that different accounts and missing account IDs produce no suggestion. Leena will try the two-problem order and confirm both requests stay open.
+>
+> **Stop condition** — If a suggestion crosses accounts, the trial lead will switch suggestions off and send the example to Ravi.
+>
+> **Next decision** — On Friday, Meera will review the rejected suggestions with support and decide whether to extend the trial.
+
+Three examples can expose a missing rule. They can’t tell you how often the product will get a week’s worth of tickets wrong. That’s a separate question for the trial.
+
+## A decision note to copy
+
+<div className="mb-6 overflow-x-auto rounded-xl bg-surface p-4 text-sm [contain:inline-size]">
+
+```text
+Decision and date
+Who can use the feature now?
+Which action still needs a person?
+What example changed our minds?
+What must pass before the trial starts?
+Who checks it, and by when?
+What would stop the trial, and who can stop it?
+When will we review the results?
+```
+
+</div>
+
+If you recorded the meeting, search the transcript for the last mention of “close” and read the exchange around it. Check that the [summary kept any conditions](/blog/where-ai-meeting-summaries-fail). Then put the agreed checks on the [Jira follow-up list](/blog/track-meeting-action-items-jira) so Friday’s review can start with what happened.
